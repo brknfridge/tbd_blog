@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<title>SST &middot; Wordle</title>
+<meta name="description" content="SST team Wordle: guess the five-letter word in six tries.">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T4DT9ES451"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T4DT9ES451');
+</script>
+
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+<link rel="stylesheet" href="/_ds/tbd-design-system-3a5dc6ab-3b87-4bfb-a5fd-020b5cb2c164/styles.css">
+<link rel="stylesheet" href="/sst/sst.css">
+
+<style>
+  .sst-sheet { min-height: calc(100dvh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .hint { margin: -4px 0 0; text-align: center; font-size: 14px; color: var(--tbd-text-muted); }
+  .board {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 6px;
+    /* Board shrinks on short phones so the keyboard always fits. */
+    width: min(100%, 300px, calc((100dvh - 360px) * 5 / 6));
+    min-width: 220px;
+  }
+  .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .tile {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--tbd-font-mono);
+    font-weight: var(--tbd-weight-medium);
+    font-size: clamp(18px, 6vw, 24px);
+    text-transform: uppercase;
+    border: var(--tbd-border-hairline) solid var(--tbd-rule);
+    border-radius: var(--tbd-radius-md);
+    color: var(--tbd-text);
+    transition: border-color 120ms ease;
+  }
+  .tile[data-filled="true"] { border-color: var(--tbd-text-muted); }
+  .tile.pop { animation: pop 120ms ease; }
+  @keyframes pop { 50% { transform: scale(1.05); } }
+  .row.shake { animation: shake 220ms ease; }
+  @keyframes shake { 20%, 80% { transform: translateX(-3px); } 40%, 60% { transform: translateX(3px); } }
+  .tile.flip { animation: flip 260ms ease forwards; }
+  @keyframes flip { 50% { transform: rotateX(90deg); } }
+  .tile.status-correct { background: var(--tbd-positive); color: var(--tbd-color-pure); border-color: var(--tbd-positive); }
+  .tile.status-present { background: var(--tbd-color-blue); color: var(--tbd-color-pure); border-color: var(--tbd-color-blue); }
+  .tile.status-absent  { background: var(--tbd-rule); color: var(--tbd-text-muted); border-color: var(--tbd-rule); }
+  @media (prefers-reduced-motion: reduce) { .tile.flip, .row.shake, .tile.pop { animation: none; } }
+</style>
+</head>
+<body>
+
+<div class="sst-sheet">
+  <div class="sst-bar">
+    <a class="sst-bar__back" href="../" aria-label="All SST games">&larr;</a>
+    <div class="sst-bar__title">
+      <span class="tbd-label">SST &middot; 01</span>
+      <h1 class="tbd-display">Wordle</h1>
+    </div>
+    <button type="button" class="sst-bar__help" id="helpBtn" aria-label="How to play">?</button>
+  </div>
+
+  <p class="hint" id="hint"></p>
+
+  <div class="sst-status tbd-label" id="statusRow"><span class="dot"></span><span id="toast">Attempt 1 / 6</span></div>
+
+  <div class="board" id="board" aria-label="Guess board"></div>
+
+  <div class="sst-keyboard" id="keyboard" aria-label="Keyboard"></div>
+</div>
+
+<script src="/sst/data.js"></script>
+<script src="/sst/sst.js"></script>
+<script>
+(function () {
+  "use strict";
+  var CFG = window.SST_DATA.wordle;
+  var ANSWER = CFG.answer.toUpperCase();
+  var ROWS = 6, COLS = 5;
+  var KEY = "wordle:" + SST.fingerprint(ANSWER);
+  if (/[?&]reset\b/.test(location.search)) SST.clear(KEY);
+
+  var boardEl = document.getElementById("board");
+  var keyboardEl = document.getElementById("keyboard");
+  var toastEl = document.getElementById("toast");
+  var statusRow = document.getElementById("statusRow");
+  document.getElementById("hint").textContent = CFG.hint ? "Hint: " + CFG.hint : "";
+
+  var tiles = [], row = 0, col = 0, over = false, keyStatus = {}, log = [], guesses = [], solved = false;
+
+  var KEY_ROWS = [
+    ["Q","W","E","R","T","Y","U","I","O","P"],
+    ["_","A","S","D","F","G","H","J","K","L","_"],
+    ["ENTER","Z","X","C","V","B","N","M","BACK"]
+  ];
+
+  function buildBoard() {
+    boardEl.innerHTML = ""; tiles = [];
+    for (var r = 0; r < ROWS; r++) {
+      var rowEl = document.createElement("div"); rowEl.className = "row"; rowEl.id = "row-" + r;
+      var t = [];
+      for (var c = 0; c < COLS; c++) {
+        var tile = document.createElement("div"); tile.className = "tile"; tile.setAttribute("data-filled", "false");
+        rowEl.appendChild(tile); t.push(tile);
+      }
+      boardEl.appendChild(rowEl); tiles.push(t);
+    }
+  }
+
+  function buildKeyboard() {
+    KEY_ROWS.forEach(function (kr) {
+      var krow = document.createElement("div"); krow.className = "sst-krow";
+      kr.forEach(function (k) {
+        if (k === "_") { var sp = document.createElement("span"); sp.className = "spacer"; krow.appendChild(sp); return; }
+        var b = document.createElement("button"); b.type = "button";
+        b.className = "sst-key" + (k.length > 1 ? " wide" : "");
+        b.textContent = k === "BACK" ? "⌫" : k;
+        b.setAttribute("data-key", k);
+        b.setAttribute("aria-label", k === "BACK" ? "Backspace" : k);
+        b.addEventListener("click", function () { press(k); });
+        krow.appendChild(b);
+      });
+      keyboardEl.appendChild(krow);
+    });
+  }
+
+  function status() {
+    statusRow.classList.remove("is-critical");
+    toastEl.textContent = over ? (solved ? "Solved in " + guesses.length + " / 6" : "Out of attempts") : "Attempt " + (row + 1) + " / " + ROWS;
+  }
+  var tt;
+  function toast(msg) {
+    toastEl.textContent = msg; statusRow.classList.add("is-critical");
+    clearTimeout(tt); tt = setTimeout(status, 1500);
+  }
+
+  function setLetter(c, ch) {
+    var t = tiles[row][c];
+    t.textContent = ch; t.setAttribute("data-filled", ch ? "true" : "false");
+    if (ch) { t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop"); }
+  }
+
+  function press(k) {
+    if (over || SST.modalOpen) return;
+    if (k === "ENTER") return submit();
+    if (k === "BACK") { if (col > 0) { col--; setLetter(col, ""); } return; }
+    if (/^[A-Z]$/.test(k) && col < COLS) { setLetter(col, k); col++; }
+  }
+
+  function score(g) {
+    var a = ANSWER.split(""), s = new Array(COLS).fill("absent"), rest = [];
+    for (var i = 0; i < COLS; i++) if (g[i] === a[i]) s[i] = "correct"; else rest.push(a[i]);
+    for (var j = 0; j < COLS; j++) {
+      if (s[j] === "correct") continue;
+      var idx = rest.indexOf(g[j]);
+      if (idx !== -1) { s[j] = "present"; rest.splice(idx, 1); }
+    }
+    return s;
+  }
+
+  function paintKeys(st, g) {
+    var pr = { absent: 0, present: 1, correct: 2 };
+    for (var i = 0; i < COLS; i++) if (!keyStatus[g[i]] || pr[st[i]] > pr[keyStatus[g[i]]]) keyStatus[g[i]] = st[i];
+    keyboardEl.querySelectorAll(".sst-key").forEach(function (b) {
+      var s = keyStatus[b.getAttribute("data-key")];
+      b.classList.remove("status-correct", "status-present", "status-absent");
+      if (s) b.classList.add("status-" + s);
+    });
+  }
+
+  function paintRow(r, st, animate) {
+    tiles[r].forEach(function (t, i) {
+      if (!animate) { t.classList.add("status-" + st[i]); return; }
+      setTimeout(function () {
+        t.classList.add("flip");
+        setTimeout(function () { t.classList.add("status-" + st[i]); }, 130);
+      }, i * 140);
+    });
+  }
+
+  function submit() {
+    if (col < COLS) { toast("Five letters first"); var el = document.getElementById("row-" + row); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake"); return; }
+    var g = tiles[row].map(function (t) { return t.textContent; }).join("");
+    var st = score(g);
+    log.push(st); guesses.push(g);
+    if (row === 0) SST.track("sst_game_start", { game: "wordle" });
+    paintRow(row, st, true);
+    over = true; // lock input during the flip
+    setTimeout(function () {
+      paintKeys(st, g);
+      if (g === ANSWER || row === ROWS - 1) {
+        solved = g === ANSWER;
+        SST.save(KEY, { guesses: guesses, log: log, solved: solved });
+        SST.track("sst_game_complete", { game: "wordle", solved: solved, attempts: guesses.length });
+        status();
+        setTimeout(showResult, 450);
+      } else { row++; col = 0; over = false; status(); }
+    }, (COLS - 1) * 140 + 300);
+  }
+
+  var SQ = { correct: "🟩", present: "🟨", absent: "⬛" };
+  function shareText() {
+    return [
+      "SST Wordle · " + (solved ? guesses.length : "X") + "/6",
+      "",
+      log.map(function (s) { return s.map(function (x) { return SQ[x]; }).join(""); }).join("\n"),
+      "",
+      SST.shareUrl("wordle")
+    ].join("\n");
+  }
+
+  function showResult() {
+    var n = guesses.length;
+    SST.result({
+      game: "wordle",
+      eyebrow: solved ? "Result — solved" : "Result — unsolved",
+      title: solved ? (n <= 2 ? "Sharp." : n <= 4 ? "Set." : "Just in.") : "Unresolved.",
+      metricLabel: "Attempts",
+      metric: (solved ? n : "X") + " / 6",
+      metricTone: solved ? "up" : "down",
+      body: "The word was <strong style=\"font-family:var(--tbd-font-mono);letter-spacing:.14em;color:var(--tbd-text)\">" + ANSWER + "</strong>." + (CFG.reveal ? " " + CFG.reveal : ""),
+      shareText: shareText()
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "Enter") { e.preventDefault(); press("ENTER"); }
+    else if (e.key === "Backspace") press("BACK");
+    else if (/^[a-zA-Z]$/.test(e.key)) press(e.key.toUpperCase());
+  });
+
+  function howTo(first) {
+    SST.howTo({
+      eyebrow: "01 — How to play",
+      title: "Wordle",
+      intro: "One five-letter word. Six tries. Everyone at the table gets the same word.",
+      steps: [
+        "Type any five-letter word and press Enter.",
+        "Green: right letter, right spot. Blue: in the word, wrong spot. Grey: not in the word.",
+        "Use the colours to narrow it down before you run out of rows."
+      ],
+      meaning: CFG.meaning,
+      scoring: "Attempts · fewer wins",
+      startLabel: first ? "Start" : "Back to the board",
+      dismissable: !first
+    });
+  }
+  document.getElementById("helpBtn").addEventListener("click", function () { howTo(false); });
+
+  buildBoard(); buildKeyboard();
+
+  // Already played this word: restore the board and the result instead of a fresh game.
+  var saved = SST.load(KEY);
+  if (saved && saved.guesses && saved.guesses.length) {
+    guesses = saved.guesses; log = saved.log; solved = saved.solved; over = true;
+    guesses.forEach(function (g, r) {
+      for (var c = 0; c < COLS; c++) { tiles[r][c].textContent = g[c]; tiles[r][c].setAttribute("data-filled", "true"); }
+      paintRow(r, log[r], false); paintKeys(log[r], g);
+    });
+    row = guesses.length - 1;
+    status();
+    showResult();
+  } else {
+    status();
+    howTo(true);
+  }
+})();
+</script>
+</body>
+</html>

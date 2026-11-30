@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<title>SST &middot; Games</title>
+<meta name="description" content="Three games for the SST team dinner.">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T4DT9ES451"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T4DT9ES451');
+</script>
+
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+<link rel="stylesheet" href="/_ds/tbd-design-system-3a5dc6ab-3b87-4bfb-a5fd-020b5cb2c164/styles.css">
+<link rel="stylesheet" href="/sst/sst.css">
+
+<style>
+  .sst-sheet { align-items: stretch; gap: 0; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+  .top .tbd-wordmark { font-size: 18px; }
+  .top .tbd-tag { font-size: 10px; }
+
+  .hero .tbd-eyebrow { margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(48px, 15vw, 72px); line-height: 0.95; margin: 0 0 14px; }
+  .hero p { color: var(--tbd-text-muted); margin: 0 0 32px; font-size: 16px; line-height: 1.5; max-width: 34ch; }
+
+  .games { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .game {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    padding: 18px 18px 16px;
+    border: var(--tbd-border-hairline) solid var(--tbd-rule);
+    border-radius: var(--tbd-radius-md);
+    color: var(--tbd-text);
+    text-decoration: none;
+    transition: border-color 120ms ease, background 120ms ease;
+  }
+  .game:hover { border-color: var(--tbd-text); text-decoration: none; }
+  .game:active { background: rgba(245, 243, 238, 0.04); }
+  .game__num { font-family: var(--tbd-font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--tbd-text-muted); }
+  .game__state { justify-self: end; font-family: var(--tbd-font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tbd-text-muted); }
+  .game__state.played { color: var(--tbd-positive); }
+  .game h2 { grid-column: 1 / -1; font-size: 38px; line-height: 1; margin: 4px 0 0; }
+  .game p { grid-column: 1; margin: 0; color: var(--tbd-text-muted); font-size: 14px; line-height: 1.45; }
+  .game__go {
+    grid-column: 2; grid-row: 3; align-self: end;
+    width: 44px; height: 44px; border-radius: var(--tbd-radius-md);
+    background: var(--tbd-color-blue); color: var(--tbd-color-pure);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .game__score {
+    grid-column: 1 / -1; margin-top: 10px; padding-top: 10px;
+    border-top: var(--tbd-border-hairline) solid var(--tbd-rule);
+    display: flex; justify-content: space-between;
+    font-family: var(--tbd-font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tbd-text-muted);
+  }
+  .game__score b { color: var(--tbd-text); font-weight: var(--tbd-weight-medium); }
+
+  .foot { margin-top: 32px; padding-top: 16px; border-top: var(--tbd-border-hairline) solid var(--tbd-rule); color: var(--tbd-text-muted); font-size: 13px; line-height: 1.5; }
+  .foot a { color: var(--tbd-text-muted); }
+</style>
+</head>
+<body>
+
+<main class="sst-sheet">
+  <div class="top">
+    <a href="/" aria-label="[tbd]"><span class="tbd-wordmark">tbd</span></a>
+    <span class="tbd-tag" id="occasion">Team dinner</span>
+  </div>
+
+  <section class="hero">
+    <span class="tbd-eyebrow">SST &mdash; Games night</span>
+    <h1 class="tbd-display">Three games. <span class="tbd-text-blue">One table.</span></h1>
+    <p>Pick a game, play it once, post your score in the group. Same puzzle for everyone.</p>
+  </section>
+
+  <ul class="games">
+    <li>
+      <a class="game" href="wordle/" data-key="wordle">
+        <span class="game__num">01</span><span class="game__state">Not played</span>
+        <h2 class="tbd-display">Wordle</h2>
+        <p>Guess the five-letter word in six tries.</p>
+        <span class="game__go" aria-hidden="true">&rarr;</span>
+        <div class="game__score"><span>Scored on</span><b>Attempts</b></div>
+      </a>
+    </li>
+    <li>
+      <a class="game" href="crossword/" data-key="crossword">
+        <span class="game__num">02</span><span class="game__state">Not played</span>
+        <h2 class="tbd-display">Mini Crossword</h2>
+        <p>A five-by-five grid against the clock.</p>
+        <span class="game__go" aria-hidden="true">&rarr;</span>
+        <div class="game__score"><span>Scored on</span><b>Time</b></div>
+      </a>
+    </li>
+    <li>
+      <a class="game" href="spendle/" data-key="spendle">
+        <span class="game__num">03</span><span class="game__state">Not played</span>
+        <h2 class="tbd-display">Spendle</h2>
+        <p>Five products. Guess the price of each.</p>
+        <span class="game__go" aria-hidden="true">&rarr;</span>
+        <div class="game__score"><span>Scored on</span><b>Points / 5,000</b></div>
+      </a>
+    </li>
+  </ul>
+
+  <p class="foot">Built by <a href="/">[tbd]</a> for the SST team. Scores live on your phone only &mdash; screenshots and WhatsApp settle disputes.</p>
+</main>
+
+<script src="/sst/data.js"></script>
+<script src="/sst/sst.js"></script>
+<script>
+(function () {
+  var D = window.SST_DATA;
+  if (D.occasion) document.getElementById("occasion").textContent = D.occasion;
+
+  // Show what this phone has already played, using the same content keys as the games.
+  var wordleKey = "wordle:" + SST.fingerprint(D.wordle.answer.toUpperCase());
+  var xwKey = "crossword:" + SST.fingerprint(D.crossword.grid);
+  var spKey = "spendle:" + SST.fingerprint(D.spendle.products.slice(0, 5).map(function (p) { return [p.name, p.price]; }));
+
+  function mark(game, text) {
+    var s = document.querySelector('[data-key="' + game + '"] .game__state');
+    s.textContent = text; s.classList.add("played");
+  }
+  var w = SST.load(wordleKey);
+  if (w && w.guesses) mark("wordle", "Played · " + (w.solved ? w.guesses.length : "X") + "/6");
+  var x = SST.load(xwKey);
+  if (x && typeof x.ms === "number") mark("crossword", "Played · " + SST.formatTime(x.ms));
+  var s = SST.load(spKey);
+  if (s && s.scores) mark("spendle", "Played · " + s.scores.reduce(function (a, b) { return a + b; }, 0).toLocaleString("en-IN"));
+})();
+</script>
+</body>
+</html>

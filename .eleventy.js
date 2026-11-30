@@ -8,6 +8,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("services");
   eleventyConfig.addPassthroughCopy("wordle");
   eleventyConfig.addPassthroughCopy("matchle");
+  eleventyConfig.addPassthroughCopy("sst");
   // Spendle is a Vite app: `npm run build:spendle` builds it, Eleventy just ships it.
   eleventyConfig.addPassthroughCopy({ "spendle-app/dist": "spendle" });
   eleventyConfig.addPassthroughCopy("robots.txt");

@@ -9,6 +9,8 @@
     { "source": "/match-calculator/", "destination": "/matchle/", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "sst.tbdonline.in" }], "destination": "/sst/" },
+    { "source": "/:game(wordle|crossword|spendle)/", "has": [{ "type": "host", "value": "sst.tbdonline.in" }], "destination": "/sst/:game/" },
     { "source": "/qr", "destination": "/api/qr" }
   ]
 }

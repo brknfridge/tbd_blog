@@ -1,18 +1,21 @@
 // Gates the marketing site behind a shared password. /blog/, the calculator,
-// /wordle, /matchle and /spendle stay public, as do the static assets and API routes they depend on.
+// /wordle, /matchle, /spendle and /sst (plus the sst. subdomain) stay public, as do the static assets and API routes they depend on.
 //
 // The gate is served instead of the page, never on top of it — the real markup
 // only reaches the browser once the cookie checks out, so the blur is a curtain
 // in front of an empty room rather than a sheet over readable content.
 export const config = {
   matcher: [
-    "/((?!blog|unit-economics-calculator|wordle|matchle|spendle|_ds|assets|images|api|qr|sitemap.xml|robots.txt|favicon.ico).*)",
+    "/((?!blog|unit-economics-calculator|wordle|matchle|spendle|sst|_ds|assets|images|api|qr|sitemap.xml|robots.txt|favicon.ico).*)",
   ],
 };
 
 const DS = "/_ds/tbd-design-system-3a5dc6ab-3b87-4bfb-a5fd-020b5cb2c164/styles.css";
 
 export default async function middleware(request) {
+  // sst.tbdonline.in serves the SST team games (rewritten to /sst/ in vercel.json).
+  if (/^sst\./.test(new URL(request.url).hostname)) return;
+
   const expected = process.env.SITE_PASSWORD;
 
   if (!expected) {
