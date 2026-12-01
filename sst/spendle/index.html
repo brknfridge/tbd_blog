@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0a0a">
 <title>SST &middot; Spendle</title>
-<meta name="description" content="SST team Spendle: guess the price of five products.">
+<meta name="description" content="SST team Spendle: guess the Black Friday price of five SodaStream products.">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T4DT9ES451"></script>
 <script>
@@ -92,13 +92,37 @@
   .roundlist li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: var(--tbd-border-hairline) solid var(--tbd-rule); font-size: 14px; }
   .roundlist li span:first-child { color: var(--tbd-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .roundlist li span:last-child { font-family: var(--tbd-font-mono); white-space: nowrap; }
+
+  .picker { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+  .picker[hidden], .game[hidden] { display: none; }
+  .picker__intro .tbd-eyebrow { margin-bottom: 8px; }
+  .picker__intro h2 { font-size: 40px; line-height: 1; margin: 0 0 8px; }
+  .picker__intro p { margin: 0 0 8px; color: var(--tbd-text-muted); font-size: 15px; line-height: 1.45; }
+  .mkt {
+    display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 4px 14px;
+    width: 100%; min-height: 72px; padding: 12px 14px; text-align: left;
+    background: transparent; color: var(--tbd-text); font: inherit; cursor: pointer;
+    border: var(--tbd-border-hairline) solid var(--tbd-rule); border-radius: var(--tbd-radius-md);
+    transition: border-color 120ms ease, background 120ms ease;
+  }
+  .mkt:hover { border-color: var(--tbd-text); }
+  .mkt:active { background: rgba(245, 243, 238, 0.04); }
+  .mkt__code { grid-row: 1 / 3; width: 48px; height: 48px; border-radius: var(--tbd-radius-md); background: var(--tbd-color-blue); color: var(--tbd-color-pure); display: flex; align-items: center; justify-content: center; font-family: var(--tbd-font-mono); font-size: 15px; letter-spacing: 0.08em; }
+  .mkt__name { font-size: 17px; font-weight: var(--tbd-weight-medium); }
+  .mkt__site { grid-column: 2; font-family: var(--tbd-font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--tbd-text-muted); }
+  .mkt__state { grid-column: 3; grid-row: 1 / 3; font-family: var(--tbd-font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tbd-text-muted); text-align: right; }
+  .mkt__state.played { color: var(--tbd-positive); }
+  #mkts { display: flex; flex-direction: column; gap: 10px; }
+  .game { width: 100%; display: flex; flex-direction: column; gap: inherit; }
+  .chip { display: inline-block; font-family: var(--tbd-font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tbd-color-blue); }
+  .was { text-decoration: line-through; color: var(--tbd-text-muted); }
 </style>
 </head>
 <body>
 
 <div class="sst-sheet">
   <div class="sst-bar">
-    <a class="sst-bar__back" href="../" aria-label="All SST games">&larr;</a>
+    <a class="sst-bar__back" id="backLink" href="../" aria-label="Back">&larr;</a>
     <div class="sst-bar__title">
       <span class="tbd-label">SST &middot; 03</span>
       <h1 class="tbd-display">Spendle</h1>
@@ -106,6 +130,16 @@
     <button type="button" class="sst-bar__help" id="helpBtn" aria-label="How to play">?</button>
   </div>
 
+  <section class="picker" id="picker" hidden>
+    <div class="picker__intro">
+      <span class="tbd-eyebrow">Black Friday &middot; <span id="snap"></span></span>
+      <h2 class="tbd-display">Pick a <span class="tbd-text-blue">market.</span></h2>
+      <p>Five products per store, one from each category. Prices in local currency.</p>
+    </div>
+    <div id="mkts"></div>
+  </section>
+
+  <div class="game" id="game" hidden>
   <div class="progress">
     <div class="pips" id="pips"></div>
     <div class="total"><b id="total">0</b> / 5,000</div>
@@ -115,16 +149,17 @@
   <div class="product">
     <div class="plate" id="plate"></div>
     <div class="meta">
-      <span class="tbd-label" id="round">Round 1 / 5</span>
+      <span class="chip" id="chip"></span>
       <h2 id="pName"></h2>
       <p id="pVariant"></p>
+      <span class="tbd-label" id="round">Round 1 / 5</span>
     </div>
   </div>
 
   <form class="guess" id="guessForm" autocomplete="off">
     <label class="field" for="price">
-      <span aria-hidden="true">&#8377;</span>
-      <input id="price" type="text" inputmode="numeric" pattern="[0-9,]*" enterkeyhint="done" placeholder="0" aria-label="Your price guess in rupees">
+      <span aria-hidden="true" id="cur">$</span>
+      <input id="price" type="text" inputmode="decimal" enterkeyhint="done" placeholder="0.00" aria-label="Your Black Friday price guess">
     </label>
     <div class="words" id="words" aria-live="polite"></div>
     <button type="submit" class="tbd-btn" id="lockBtn">Lock it in <span aria-hidden="true">&rarr;</span></button>
@@ -133,11 +168,13 @@
   <div class="reveal" id="reveal" hidden>
     <div class="tbd-card">
       <div class="pts"><span class="tbd-display" id="rPts">0</span><span class="band" id="rBand"></span></div>
-      <div class="tbd-metric"><span class="tbd-metric__label">Actual</span><span class="tbd-metric__value" id="rActual"></span></div>
+      <div class="tbd-metric"><span class="tbd-metric__label">Black Friday price</span><span class="tbd-metric__value" id="rActual"></span></div>
+      <div class="tbd-metric" id="rWasRow"><span class="tbd-metric__label">Usual price</span><span class="tbd-metric__value" id="rWas"></span></div>
       <div class="tbd-metric"><span class="tbd-metric__label">Your guess</span><span class="tbd-metric__value" id="rGuess"></span></div>
       <div class="tbd-metric"><span class="tbd-metric__label">Off by</span><span class="tbd-metric__value" id="rDiff"></span></div>
     </div>
     <button type="button" class="tbd-btn" id="nextBtn">Next product <span aria-hidden="true">&rarr;</span></button>
+  </div>
   </div>
 </div>
 
@@ -147,14 +184,18 @@
 (function () {
   "use strict";
   var CFG = window.SST_DATA.spendle;
-  var ITEMS = CFG.products.slice(0, 5);
+  var ORDER = CFG.marketOrder;
   var ROUND_MS = (CFG.secondsPerRound || 20) * 1000;
   var STEEP = 1.5; // same curve as tbdonline.in/spendle: half or double the price scores ~354
-  var KEY = "spendle:" + SST.fingerprint(ITEMS.map(function (p) { return [p.name, p.price]; }));
-  if (/[?&]reset\b/.test(location.search)) SST.clear(KEY);
-
   var $ = function (id) { return document.getElementById(id); };
+
+  function keyFor(code) {
+    return "spendle:" + code + ":" + SST.fingerprint(CFG.markets[code].products.slice(0, 5).map(function (p) { return [p.name, p.price]; }));
+  }
+  if (/[?&]reset\b/.test(location.search)) ORDER.forEach(function (c) { SST.clear(keyFor(c)); });
+
   var input = $("price"), form = $("guessForm"), reveal = $("reveal");
+  var M = null, MK = "", ITEMS = [], KEY = "";
   var round = 0, scores = [], guesses = [], deadline = 0, raf = 0, locked = false;
 
   function pointsFor(g, a) {
@@ -164,44 +205,103 @@
   function band(s) { return s >= 800 ? "excellent" : s >= 600 ? "close" : s >= 400 ? "not_quite" : s >= 1 ? "way_off" : "missed"; }
   var BAND_LABEL = { excellent: "Excellent", close: "Close", not_quite: "Not quite", way_off: "Way off", missed: "Missed" };
   var BAND_EMOJI = { excellent: "🟩", close: "🟨", not_quite: "🟧", way_off: "🟥", missed: "⬛" };
+  var SYMBOL = { USD: "$", GBP: "£", EUR: "€" };
 
-  function inr(n) { return "₹" + Number(n).toLocaleString("en-IN"); }
-  function inrWords(n) {
-    if (!n) return "";
-    if (n >= 1e7) return "≈ ₹" + +(n / 1e7).toFixed(2) + " crore";
-    if (n >= 1e5) return "≈ ₹" + +(n / 1e5).toFixed(2) + " lakh";
-    if (n >= 1e3) return "≈ ₹" + +(n / 1e3).toFixed(1) + " thousand";
-    return "";
+  function money(n, m) {
+    m = m || M;
+    try { return new Intl.NumberFormat(m.locale, { style: "currency", currency: m.currency }).format(n); }
+    catch (e) { return (SYMBOL[m.currency] || "") + Number(n).toFixed(2); }
   }
-  function digits() { return input.value.replace(/\D/g, "").replace(/^0+/, "").slice(0, 10); }
+  function num(n) { return Number(n).toLocaleString("en-GB"); }
+  function total() { return scores.reduce(function (a, b) { return a + b; }, 0); }
 
+  /* Accept "12.99" or "12,99"; keep digits and one decimal mark, at most two decimals. */
+  function clean(v) {
+    v = v.replace(/,/g, ".").replace(/[^0-9.]/g, "");
+    var i = v.indexOf(".");
+    if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, "").slice(0, 2);
+    return v.replace(/^0+(?=\d)/, "").slice(0, 9);
+  }
+  function value() { var n = parseFloat(clean(input.value)); return n > 0 ? n : 0; }
   input.addEventListener("input", function () {
-    var d = digits();
-    input.value = d ? Number(d).toLocaleString("en-IN") : "";
-    $("words").textContent = inrWords(Number(d));
+    var c = clean(input.value);
+    if (c !== input.value) input.value = c;
+    $("words").textContent = "";
   });
+
+  /* ---- Market picker ---- */
+  function savedFor(code) {
+    var s = SST.load(keyFor(code));
+    return s && s.scores && s.scores.length === CFG.markets[code].products.slice(0, 5).length ? s : null;
+  }
+  function showPicker() {
+    cancelAnimationFrame(raf);
+    $("game").hidden = true; $("picker").hidden = false;
+    $("snap").textContent = CFG.snapshot || "";
+    var box = $("mkts"); box.innerHTML = "";
+    ORDER.forEach(function (code) {
+      var m = CFG.markets[code], s = savedFor(code);
+      var b = document.createElement("button"); b.type = "button"; b.className = "mkt";
+      b.innerHTML = '<span class="mkt__code"></span><span class="mkt__name"></span><span class="mkt__site"></span><span class="mkt__state"></span>';
+      b.children[0].textContent = code;
+      b.children[1].textContent = m.name;
+      b.children[2].textContent = m.site + " · " + (SYMBOL[m.currency] || m.currency);
+      var st = b.children[3];
+      if (s) { st.textContent = num(s.scores.reduce(function (a, c) { return a + c; }, 0)) + " pts"; st.classList.add("played"); }
+      else st.textContent = "Play →";
+      b.addEventListener("click", function () { start(code); });
+      box.appendChild(b);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function start(code) {
+    MK = code; M = CFG.markets[code]; ITEMS = M.products.slice(0, 5); KEY = keyFor(code);
+    $("cur").textContent = SYMBOL[M.currency] || M.currency;
+    input.setAttribute("aria-label", "Your Black Friday price guess in " + M.currency);
+    $("picker").hidden = true; $("game").hidden = false;
+    var saved = savedFor(code);
+    if (saved) {
+      scores = saved.scores; guesses = saved.guesses || []; round = ITEMS.length;
+      $("chip").textContent = code + " · Played";
+      $("round").textContent = "";
+      $("pName").textContent = "You've played the " + M.name + " basket.";
+      $("pVariant").textContent = "Your score is saved on this phone.";
+      $("plate").className = "plate typo"; $("plate").innerHTML = "<span>" + num(total()) + "</span>";
+      form.hidden = true; reveal.hidden = false;
+      reveal.querySelector(".tbd-card").hidden = true;
+      $("nextBtn").innerHTML = 'See my score <span aria-hidden="true">&rarr;</span>';
+      $("timerBar").style.transform = "scaleX(0)";
+      pips(); showResult();
+      return;
+    }
+    reveal.querySelector(".tbd-card").hidden = false;
+    round = 0; scores = []; guesses = [];
+    showProduct();
+  }
 
   function pips() {
     var h = "";
     for (var i = 0; i < ITEMS.length; i++) h += '<span class="pip' + (i < round ? " done" : i === round ? " now" : "") + '"></span>';
     $("pips").innerHTML = h;
-    $("total").textContent = scores.reduce(function (a, b) { return a + b; }, 0).toLocaleString("en-IN");
+    $("total").textContent = num(total());
   }
 
   function showProduct() {
     var p = ITEMS[round];
-    $("round").textContent = "Round " + (round + 1) + " / " + ITEMS.length + (p.brand ? " · " + p.brand : "");
+    $("chip").textContent = MK + " · " + p.category;
+    $("round").textContent = "Round " + (round + 1) + " / " + ITEMS.length;
     $("pName").textContent = p.name;
     $("pVariant").textContent = p.variant || "";
     var plate = $("plate");
     plate.className = "plate"; plate.innerHTML = "";
+    var typo = function () { plate.className = "plate typo"; plate.innerHTML = "<span></span>"; plate.firstChild.textContent = p.name; };
     if (p.image) {
-      var img = new Image(); img.alt = p.name; img.src = p.image; img.decoding = "async";
-      img.onerror = function () { plate.className = "plate typo"; plate.innerHTML = "<span></span>"; plate.firstChild.textContent = p.brand || p.name; };
+      var img = new Image(); img.alt = p.name; img.decoding = "async"; img.referrerPolicy = "no-referrer";
+      img.onerror = typo; img.src = p.image;
       plate.appendChild(img);
-    } else { plate.className = "plate typo"; plate.innerHTML = "<span></span>"; plate.firstChild.textContent = p.brand || p.name; }
-    // Preload the next image so the reveal-to-next transition is instant.
-    if (ITEMS[round + 1] && ITEMS[round + 1].image) { var pre = new Image(); pre.src = ITEMS[round + 1].image; }
+    } else typo();
+    if (ITEMS[round + 1] && ITEMS[round + 1].image) { var pre = new Image(); pre.referrerPolicy = "no-referrer"; pre.src = ITEMS[round + 1].image; }
     input.value = ""; $("words").textContent = "";
     form.hidden = false; reveal.hidden = true; locked = false;
     pips();
@@ -224,19 +324,24 @@
 
   function lock(timedOut) {
     if (locked) return;
-    var g = Number(digits());
+    var g = value();
     if (!timedOut && !g) { input.focus(); return; }
     locked = true;
     cancelAnimationFrame(raf);
-    if (round === 0) SST.track("sst_game_start", { game: "spendle" });
+    if (round === 0) SST.track("sst_game_start", { game: "spendle", market: MK });
     var p = ITEMS[round], s = pointsFor(g, p.price), b = band(s);
     scores.push(s); guesses.push(g);
     input.blur();
     $("rPts").textContent = s;
     $("rBand").textContent = timedOut && !g ? "Time up" : BAND_LABEL[b];
     $("rBand").className = "band " + b;
-    $("rActual").textContent = inr(p.price);
-    $("rGuess").textContent = g ? inr(g) : "—";
+    $("rActual").textContent = money(p.price);
+    if (p.was && p.was > p.price) {
+      $("rWasRow").hidden = false;
+      $("rWas").innerHTML = '<span class="was"></span> · ' + Math.round((1 - p.price / p.was) * 100) + "% off";
+      $("rWas").firstChild.textContent = money(p.was);
+    } else $("rWasRow").hidden = true;
+    $("rGuess").textContent = g ? money(g) : "—";
     var diff = g ? Math.round(((g - p.price) / p.price) * 100) : null;
     $("rDiff").textContent = diff === null ? "—" : (diff === 0 ? "Bang on" : (diff > 0 ? "+ " : "− ") + Math.abs(diff) + "%");
     $("nextBtn").innerHTML = (round === ITEMS.length - 1 ? "See my score" : "Next product") + ' <span aria-hidden="true">&rarr;</span>';
@@ -245,11 +350,9 @@
     pips();
     if (round === ITEMS.length) {
       SST.save(KEY, { scores: scores, guesses: guesses });
-      SST.track("sst_game_complete", { game: "spendle", score: total() });
+      SST.track("sst_game_complete", { game: "spendle", market: MK, score: total() });
     }
   }
-
-  function total() { return scores.reduce(function (a, b) { return a + b; }, 0); }
 
   form.addEventListener("submit", function (e) { e.preventDefault(); lock(false); });
   $("nextBtn").addEventListener("click", function () {
@@ -258,8 +361,8 @@
 
   function shareText() {
     return [
-      "SST Spendle 🛒",
-      total().toLocaleString("en-IN") + " / 5,000",
+      "SST Spendle 🛒 Black Friday · " + MK,
+      num(total()) + " / 5,000",
       scores.map(function (s) { return BAND_EMOJI[band(s)]; }).join(""),
       "",
       SST.shareUrl("spendle")
@@ -271,16 +374,29 @@
     var list = document.createElement("ul"); list.className = "roundlist";
     ITEMS.forEach(function (p, i) {
       var li = document.createElement("li");
-      var a = document.createElement("span"); a.textContent = p.name + " · " + inr(p.price);
+      var a = document.createElement("span"); a.textContent = p.category + " · " + money(p.price);
       var b = document.createElement("span"); b.textContent = (scores[i] || 0) + " pts";
       li.appendChild(a); li.appendChild(b); list.appendChild(li);
     });
+    var others = ORDER.filter(function (c) { return c !== MK && !savedFor(c); });
+    if (others.length) {
+      var again = document.createElement("button"); again.type = "button"; again.className = "tbd-btn tbd-btn--ghost";
+      again.innerHTML = "Play another market (" + others.join(", ") + ') <span aria-hidden="true">&rarr;</span>';
+      again.style.width = "100%"; again.style.justifyContent = "center"; again.style.marginBottom = "8px";
+      var wrap = document.createElement("div"); wrap.appendChild(list); wrap.appendChild(again);
+      again.addEventListener("click", function () {
+        var ov = document.querySelector(".sst-overlay"); if (ov) ov.parentNode.removeChild(ov);
+        document.body.style.overflow = ""; SST.modalOpen = false;
+        showPicker();
+      });
+      list = wrap;
+    }
     SST.result({
       game: "spendle",
-      eyebrow: "Result — five rounds",
+      eyebrow: "Result — " + M.name,
       title: t >= 4000 ? "Priced in." : t >= 3000 ? "Sharp eye." : t >= 2000 ? "In the range." : "Off the shelf.",
-      metricLabel: "Score",
-      metric: t.toLocaleString("en-IN") + " / 5,000",
+      metricLabel: "Score · " + MK,
+      metric: num(t) + " / 5,000",
       metricTone: t >= 2500 ? "up" : "down",
       extra: list,
       shareText: shareText()
@@ -290,39 +406,28 @@
   function howTo(first) {
     SST.howTo({
       eyebrow: "03 — How to play",
-      title: "Spendle",
-      intro: "Five products. Guess what each one costs in rupees.",
+      title: "Spendle: Black Friday",
+      intro: "Four SodaStream stores: US, UK, Germany and France. Pick one, then guess what five products sold for on Black Friday.",
       steps: [
-        "Type your price and lock it in. You have " + (ROUND_MS / 1000) + " seconds per product.",
-        "Up to 1,000 points a round. The closer you are, the more you get: being 2× too high scores the same as 2× too low.",
-        "Five rounds, 5,000 points in all."
+        "Each basket has one product from each category: a machine, CO2, flavours, bottles and an accessory.",
+        "Type your price in the store's currency and lock it in. You have " + (ROUND_MS / 1000) + " seconds per product.",
+        "Up to 1,000 points a round. Being 2× too high scores the same as 2× too low.",
+        "Five rounds, 5,000 points. Each market is scored on its own, so you can play all four."
       ],
       meaning: CFG.meaning,
       scoring: "Points · out of 5,000",
-      startLabel: first ? "Start round 1" : "Back to the game",
+      startLabel: first ? "Pick a market" : "Back to the game",
       dismissable: !first,
-      onStart: first ? showProduct : null
+      onStart: first ? showPicker : null
     });
   }
   $("helpBtn").addEventListener("click", function () { if (!SST.modalOpen) howTo(false); });
+  $("backLink").addEventListener("click", function (e) {
+    if (!$("game").hidden) { e.preventDefault(); showPicker(); }
+  });
 
-  var saved = SST.load(KEY);
-  if (saved && saved.scores && saved.scores.length === ITEMS.length) {
-    scores = saved.scores; guesses = saved.guesses; round = ITEMS.length;
-    var last = ITEMS[ITEMS.length - 1];
-    $("round").textContent = "Played";
-    $("pName").textContent = "You've played this set.";
-    $("pVariant").textContent = "Your score is saved on this phone.";
-    $("plate").className = "plate typo"; $("plate").innerHTML = "<span>" + total().toLocaleString("en-IN") + "</span>";
-    form.hidden = true; reveal.hidden = false;
-    $("reveal").querySelector(".tbd-card").hidden = true;
-    $("nextBtn").innerHTML = 'See my score <span aria-hidden="true">&rarr;</span>';
-    $("timerBar").style.transform = "scaleX(0)";
-    pips(); showResult();
-  } else {
-    pips();
-    howTo(true);
-  }
+  var anyPlayed = ORDER.some(function (c) { return savedFor(c); });
+  if (anyPlayed) showPicker(); else howTo(true);
 })();
 </script>
 </body>

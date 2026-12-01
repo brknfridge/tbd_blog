@@ -105,7 +105,7 @@
       <a class="game" href="spendle/" data-key="spendle">
         <span class="game__num">03</span><span class="game__state">Not played</span>
         <h2 class="tbd-display">Spendle</h2>
-        <p>Five products. Guess the price of each.</p>
+        <p>Black Friday prices across the US, UK, DE and FR stores.</p>
         <span class="game__go" aria-hidden="true">&rarr;</span>
         <div class="game__score"><span>Scored on</span><b>Points / 5,000</b></div>
       </a>
@@ -125,7 +125,6 @@
   // Show what this phone has already played, using the same content keys as the games.
   var wordleKey = "wordle:" + SST.fingerprint(D.wordle.answer.toUpperCase());
   var xwKey = "crossword:" + SST.fingerprint(D.crossword.grid);
-  var spKey = "spendle:" + SST.fingerprint(D.spendle.products.slice(0, 5).map(function (p) { return [p.name, p.price]; }));
 
   function mark(game, text) {
     var s = document.querySelector('[data-key="' + game + '"] .game__state');
@@ -135,8 +134,12 @@
   if (w && w.guesses) mark("wordle", "Played · " + (w.solved ? w.guesses.length : "X") + "/6");
   var x = SST.load(xwKey);
   if (x && typeof x.ms === "number") mark("crossword", "Played · " + SST.formatTime(x.ms));
-  var s = SST.load(spKey);
-  if (s && s.scores) mark("spendle", "Played · " + s.scores.reduce(function (a, b) { return a + b; }, 0).toLocaleString("en-IN"));
+  // Spendle has one basket per market; show how many this phone has played.
+  var sp = D.spendle, playedMk = sp.marketOrder.filter(function (c) {
+    var r = SST.load("spendle:" + c + ":" + SST.fingerprint(sp.markets[c].products.slice(0, 5).map(function (p) { return [p.name, p.price]; })));
+    return r && r.scores && r.scores.length;
+  });
+  if (playedMk.length) mark("spendle", "Played · " + playedMk.length + "/" + sp.marketOrder.length + " markets");
 })();
 </script>
 </body>
