@@ -19,33 +19,89 @@ window.SST_DATA = {
     meaning: "Sample word. Swap in a word from the case: a codename, a market, a running joke."
   },
 
-  /* 02 — Mini Crossword: square grid, "#" = black square. Numbering is worked out
-     from the grid, so clues are keyed by the number each word starts on. */
+  /* 02 — Mini Crossword: a run of square grids played back to back on one clock.
+     "#" = black square. Numbering is worked out from each grid, so clues are keyed
+     by the number each word starts on. Every run of 2+ letters, across or down,
+     needs a clue. Not used (too long for a 5-wide grid): PANKAJ, BASEBALL. */
   crossword: {
-    grid: [
-      "#PAW#",
-      "MERIT",
-      "EAGER",
-      "TRULY",
-      "#LED#"
-    ],
-    clues: {
-      across: {
-        1: "Cat's foot",
-        4: "Worth that earns the promotion",
-        6: "Keen, like an analyst on day one",
-        7: "Yours ___ (letter sign-off)",
-        8: "Ran the workstream"
+    rounds: [
+      {
+        grid: [
+          "FRESH",
+          "###P#",
+          "NITA#",
+          "###R#",
+          "HAREL"
+        ],
+        clues: {
+          across: {
+            1: "The new portfolio launch",
+            3: "Amazon media buyer",
+            4: "Head of performance marketing"
+          },
+          down: {
+            2: "Subscription, Exchange and ___"
+          }
+        }
       },
-      down: {
-        1: "Oyster's prize",
-        2: "Debate the so-what",
-        3: "Use, as power",
-        4: "Caught up with the client",
-        5: "Give it a go"
+      {
+        grid: [
+          "###M#",
+          "NOLAN",
+          "###R#",
+          "###E#",
+          "VICKY"
+        ],
+        clues: {
+          across: {
+            2: "Media director. Shares a name with a movie director, so every plan gets an Inception",
+            3: "Abhay ❤️"
+          },
+          down: {
+            1: "🐐"
+          }
+        }
+      },
+      {
+        grid: [
+          "#NORA",
+          "B##E#",
+          "FIZZ#",
+          "C##E#",
+          "M##K#"
+        ],
+        clues: {
+          across: {
+            1: "Believes they are the most important person in the DE market",
+            4: "___ & Go (bottle)"
+          },
+          down: {
+            2: "Ota ___, SodaStream CEO. Also the nepo intern's surname",
+            3: "Sale day: the November one"
+          }
+        }
+      },
+      {
+        grid: [
+          "PBDD#",
+          "#L#E#",
+          "#ALL#",
+          "#C#A#",
+          "#K#Y#"
+        ],
+        clues: {
+          across: {
+            1: "Sale day: Amazon's October one",
+            4: "Subscribe to ___"
+          },
+          down: {
+            2: "Pepsi ___ (flavour)",
+            3: "Product update call, in a word"
+          }
+        }
       }
-    },
-    meaning: "Sample grid. Every answer can become a case in-joke, a client term or a teammate."
+    ],
+    meaning: "Every answer is one of ours: a teammate, a client name, a launch or a running joke."
   },
 
   /* 03 — Spendle: Black Friday prices on the SodaStream DTC stores, from the daily

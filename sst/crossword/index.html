@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0a0a">
 <title>SST &middot; Mini Crossword</title>
-<meta name="description" content="SST team mini crossword: solve the 5x5 grid as fast as you can.">
+<meta name="description" content="SST team mini crossword: solve the 5x5 grids as fast as you can.">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T4DT9ES451"></script>
 <script>
@@ -57,6 +57,9 @@
   .cell.wrong { color: var(--tbd-critical); }
   .cell.active.wrong { color: var(--tbd-color-pure); text-decoration: line-through; }
   .cell.solved { background: transparent; color: var(--tbd-positive); }
+  .grid.swap { animation: gridIn 260ms ease-out; }
+  @keyframes gridIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .grid.swap { animation: none; } }
   .cell .num {
     position: absolute; top: 3px; left: 4px;
     font-family: var(--tbd-font-mono); font-size: 10px; font-weight: 400; line-height: 1;
@@ -128,10 +131,11 @@
 (function () {
   "use strict";
   var CFG = window.SST_DATA.crossword;
-  var SOL = CFG.grid.map(function (r) { return r.toUpperCase().split(""); });
-  var N = SOL.length;
+  // One or more grids, played back to back on a single clock.
+  var ROUNDS = CFG.rounds || [CFG];
+  var round = 0, SOL, N, locked = false, fills = [];
   var PENALTY = 15000;
-  var KEY = "crossword:" + SST.fingerprint(CFG.grid);
+  var KEY = "crossword:" + SST.fingerprint(ROUNDS.map(function (r) { return r.grid; }));
   if (/[?&]reset\b/.test(location.search)) SST.clear(KEY);
 
   var $ = function (id) { return document.getElementById(id); };
@@ -144,8 +148,9 @@
 
   /* ---- Numbering + word list, derived from the grid so content edits stay one-file. ---- */
   var words = []; // {dir, num, cells:[[r,c]...], clue}
-  (function number() {
+  function number(R) {
     var n = 0;
+    words = []; nums = [];
     for (var r = 0; r < N; r++) {
       nums.push([]);
       for (var c = 0; c < N; c++) {
@@ -161,11 +166,11 @@
     function mk(dir, num, r, c, dr, dc) {
       var list = [];
       while (!isBlock(r, c)) { list.push([r, c]); r += dr; c += dc; }
-      var clue = (CFG.clues[dir] || {})[num] || "(clue missing)";
+      var clue = (R.clues[dir] || {})[num] || "(clue missing)";
       return { dir: dir, num: num, cells: list, clue: clue };
     }
     words.sort(function (x, y) { return x.dir === y.dir ? x.num - y.num : x.dir === "across" ? -1 : 1; });
-  })();
+  }
 
   function wordAt(r, c, d) {
     for (var i = 0; i < words.length; i++) {
@@ -176,9 +181,25 @@
     return null;
   }
 
-  /* ---- Build ---- */
-  gridEl.style.gridTemplateColumns = "repeat(" + N + ", 1fr)";
-  gridEl.style.gridTemplateRows = "repeat(" + N + ", 1fr)";
+  /* ---- Build: (re)draws the grid for one round. ---- */
+  function loadRound(i, savedFill) {
+    round = i;
+    var R = ROUNDS[i];
+    SOL = R.grid.map(function (row) { return row.toUpperCase().split(""); });
+    N = SOL.length;
+    number(R);
+    cells = []; fill = [];
+    gridEl.innerHTML = "";
+    gridEl.classList.remove("swap"); void gridEl.offsetWidth; gridEl.classList.add("swap");
+    gridEl.style.gridTemplateColumns = "repeat(" + N + ", 1fr)";
+    gridEl.style.gridTemplateRows = "repeat(" + N + ", 1fr)";
+    buildCells();
+    if (savedFill) fill = savedFill;
+    var first = words[0]; cur = { r: first.cells[0][0], c: first.cells[0][1] }; dir = first.dir;
+    locked = false;
+    render(); clock();
+  }
+  function buildCells() {
   for (var r = 0; r < N; r++) {
     cells.push([]); fill.push([]);
     for (var c = 0; c < N; c++) {
@@ -193,6 +214,7 @@
       gridEl.appendChild(b);
       cells[r].push(b); fill[r].push("");
     }
+  }
   }
 
   var KEY_ROWS = [
@@ -221,16 +243,16 @@
       if (isBlock(r, c)) continue;
       var el = cells[r][c];
       el.querySelector(".ch").textContent = fill[r][c];
-      el.classList.toggle("active", !done && r === cur.r && c === cur.c);
-      el.classList.toggle("in-word", !done && !!w && w.cells.some(function (p) { return p[0] === r && p[1] === c; }));
-      el.classList.toggle("solved", done);
+      el.classList.toggle("active", !done && !locked && r === cur.r && c === cur.c);
+      el.classList.toggle("in-word", !done && !locked && !!w && w.cells.some(function (p) { return p[0] === r && p[1] === c; }));
+      el.classList.toggle("solved", done || locked);
     }
     if (w) clueText.innerHTML = "<b>" + w.num + (w.dir === "across" ? "A" : "D") + "</b><span></span>";
     if (w) clueText.lastChild.textContent = w.clue;
   }
 
   function tap(r, c) {
-    if (done || isBlock(r, c)) return;
+    if (done || locked || isBlock(r, c)) return;
     if (r === cur.r && c === cur.c) toggleDir();
     else {
       cur = { r: r, c: c };
@@ -264,7 +286,7 @@
   }
 
   function key(k) {
-    if (done || SST.modalOpen) return;
+    if (done || locked || SST.modalOpen) return;
     if (k === "DIR") return toggleDir();
     if (k === "BACK") {
       if (fill[cur.r][cur.c]) fill[cur.r][cur.c] = "";
@@ -304,13 +326,18 @@
 
   function evaluate() {
     if (!full()) return;
-    if (correct()) finish();
-    else toast("Not quite. Something's off.");
+    if (!correct()) return toast("Not quite. Something's off.");
+    fills[round] = fill;
+    if (round === ROUNDS.length - 1) return finish();
+    // Grid solved: show it green for a beat, then bring in the next one. The clock keeps running.
+    locked = true; render();
+    setTimeout(function () { loadRound(round + 1); }, 900);
   }
 
   /* ---- Clock ---- */
   function elapsed() { return done ? finalMs : (started ? Date.now() - startedAt : 0) + checks * PENALTY; }
-  function clock() { if (!statusRow.classList.contains("is-critical")) toastEl.textContent = SST.formatTime(elapsed()); }
+  function roundTag() { return ROUNDS.length > 1 ? "Grid " + (round + 1) + "/" + ROUNDS.length + " · " : ""; }
+  function clock() { if (!statusRow.classList.contains("is-critical")) toastEl.textContent = roundTag() + SST.formatTime(elapsed()); }
   function startClock() {
     if (started) return;
     started = true; startedAt = Date.now();
@@ -319,7 +346,7 @@
   }
 
   $("checkBtn").addEventListener("click", function () {
-    if (done || !started) return;
+    if (done || locked || !started) return;
     checks++;
     var wrong = 0;
     for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
@@ -336,9 +363,9 @@
     finalMs = (Date.now() - startedAt) + checks * PENALTY;
     clearInterval(ticking);
     statusRow.classList.remove("is-critical");
-    toastEl.textContent = SST.formatTime(finalMs);
+    clock();
     render();
-    SST.save(KEY, { ms: finalMs, checks: checks, fill: fill });
+    SST.save(KEY, { ms: finalMs, checks: checks, fills: fills });
     SST.track("sst_game_complete", { game: "crossword", seconds: Math.round(finalMs / 1000), checks: checks });
     setTimeout(showResult, 500);
   }
@@ -346,7 +373,7 @@
   function shareText() {
     return [
       "SST Mini Crossword ⏱️",
-      "Solved in " + SST.formatTime(finalMs) + (checks ? " (" + checks + " check" + (checks > 1 ? "s" : "") + ")" : " · no checks"),
+      (ROUNDS.length > 1 ? ROUNDS.length + " grids solved in " : "Solved in ") + SST.formatTime(finalMs) + (checks ? " (" + checks + " check" + (checks > 1 ? "s" : "") + ")" : " · no checks"),
       "",
       SST.shareUrl("crossword")
     ].join("\n");
@@ -357,7 +384,7 @@
     SST.result({
       game: "crossword",
       eyebrow: "Result — solved",
-      title: s < 60 ? "Lightning." : s < 120 ? "Quick work." : s < 240 ? "Got there." : "Done is done.",
+      title: s < 60 * ROUNDS.length ? "Lightning." : s < 120 * ROUNDS.length ? "Quick work." : s < 240 * ROUNDS.length ? "Got there." : "Done is done.",
       metricLabel: "Time",
       metric: SST.formatTime(finalMs),
       metricTone: "up",
@@ -388,12 +415,12 @@
     modal.querySelector(".sst-steps").remove();
   });
 
-  $("prevClue").addEventListener("click", function () { if (!done) jumpWord(-1); });
-  $("nextClue").addEventListener("click", function () { if (!done) jumpWord(1); });
-  clueText.addEventListener("click", function () { if (!done) toggleDir(); });
+  $("prevClue").addEventListener("click", function () { if (!done && !locked) jumpWord(-1); });
+  $("nextClue").addEventListener("click", function () { if (!done && !locked) jumpWord(1); });
+  clueText.addEventListener("click", function () { if (!done && !locked) toggleDir(); });
 
   document.addEventListener("keydown", function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || done || SST.modalOpen) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || done || locked || SST.modalOpen) return;
     var k = e.key;
     if (/^[a-zA-Z]$/.test(k)) key(k.toUpperCase());
     else if (k === "Backspace") key("BACK");
@@ -415,12 +442,16 @@
     SST.howTo({
       eyebrow: "02 — How to play",
       title: "Mini Crossword",
-      intro: "A " + N + "×" + N + " crossword. The clock starts when you tap Start.",
+      intro: ROUNDS.length > 1
+        ? ROUNDS.length + " grids, " + N + "×" + N + " each, back to back on one clock. It starts when you tap Start."
+        : "A " + N + "×" + N + " crossword. The clock starts when you tap Start.",
       steps: [
         "Tap a square to select it. Tap it again, or the clue bar, to switch between across and down.",
         "Type with the keyboard below. Use ‹ › to move between clues.",
         "Stuck? Check marks wrong letters in red, but adds 15 seconds to your time.",
-        "The clock stops the moment every square is right."
+        ROUNDS.length > 1
+          ? "Fill a grid correctly and the next one appears. The clock stops when the last grid is right."
+          : "The clock stops the moment every square is right."
       ],
       meaning: CFG.meaning,
       scoring: "Time · fastest wins",
@@ -431,16 +462,13 @@
   }
   $("helpBtn").addEventListener("click", function () { if (!SST.modalOpen) howTo(false); });
 
-  // Start on 1-Across.
-  var first = words[0]; cur = { r: first.cells[0][0], c: first.cells[0][1] }; dir = first.dir;
-
   var saved = SST.load(KEY);
-  if (saved && typeof saved.ms === "number") {
-    fill = saved.fill; finalMs = saved.ms; checks = saved.checks; done = true; started = true;
-    toastEl.textContent = SST.formatTime(finalMs);
-    render(); showResult();
+  if (saved && typeof saved.ms === "number" && saved.fills) {
+    fills = saved.fills; finalMs = saved.ms; checks = saved.checks; done = true; started = true;
+    loadRound(ROUNDS.length - 1, fills[ROUNDS.length - 1]);
+    showResult();
   } else {
-    render();
+    loadRound(0);
     howTo(true);
   }
 })();

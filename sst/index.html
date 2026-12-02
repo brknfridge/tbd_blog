@@ -96,7 +96,7 @@
       <a class="game" href="crossword/" data-key="crossword">
         <span class="game__num">02</span><span class="game__state">Not played</span>
         <h2 class="tbd-display">Mini Crossword</h2>
-        <p>A five-by-five grid against the clock.</p>
+        <p>Four five-by-five grids, one clock. Every answer is one of ours.</p>
         <span class="game__go" aria-hidden="true">&rarr;</span>
         <div class="game__score"><span>Scored on</span><b>Time</b></div>
       </a>
@@ -124,7 +124,7 @@
 
   // Show what this phone has already played, using the same content keys as the games.
   var wordleKey = "wordle:" + SST.fingerprint(D.wordle.answer.toUpperCase());
-  var xwKey = "crossword:" + SST.fingerprint(D.crossword.grid);
+  var xwKey = "crossword:" + SST.fingerprint((D.crossword.rounds || [D.crossword]).map(function (r) { return r.grid; }));
 
   function mark(game, text) {
     var s = document.querySelector('[data-key="' + game + '"] .game__state');
