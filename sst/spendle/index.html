@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0a0a">
 <title>SST &middot; Spendle</title>
-<meta name="description" content="SST team Spendle: guess the Black Friday price of five SodaStream products.">
+<meta name="description" content="SST team Spendle: guess the Cyber Week price of five SodaStream products.">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T4DT9ES451"></script>
 <script>
@@ -132,9 +132,9 @@
 
   <section class="picker" id="picker" hidden>
     <div class="picker__intro">
-      <span class="tbd-eyebrow">Black Friday &middot; <span id="snap"></span></span>
+      <span class="tbd-eyebrow">Cyber Week &middot; <span id="snap"></span></span>
       <h2 class="tbd-display">Pick a <span class="tbd-text-blue">market.</span></h2>
-      <p>Five products per store, one from each category. Prices in local currency.</p>
+      <p>Five products per store, one from each category. Prices in local currency. Or play all markets for a random mix.</p>
     </div>
     <div id="mkts"></div>
   </section>
@@ -159,7 +159,7 @@
   <form class="guess" id="guessForm" autocomplete="off">
     <label class="field" for="price">
       <span aria-hidden="true" id="cur">$</span>
-      <input id="price" type="text" inputmode="decimal" enterkeyhint="done" placeholder="0.00" aria-label="Your Black Friday price guess">
+      <input id="price" type="text" inputmode="decimal" enterkeyhint="done" placeholder="0.00" aria-label="Your Cyber Week price guess">
     </label>
     <div class="words" id="words" aria-live="polite"></div>
     <button type="submit" class="tbd-btn" id="lockBtn">Lock it in <span aria-hidden="true">&rarr;</span></button>
@@ -168,7 +168,7 @@
   <div class="reveal" id="reveal" hidden>
     <div class="tbd-card">
       <div class="pts"><span class="tbd-display" id="rPts">0</span><span class="band" id="rBand"></span></div>
-      <div class="tbd-metric"><span class="tbd-metric__label">Black Friday price</span><span class="tbd-metric__value" id="rActual"></span></div>
+      <div class="tbd-metric"><span class="tbd-metric__label">Cyber Week price</span><span class="tbd-metric__value" id="rActual"></span></div>
       <div class="tbd-metric" id="rWasRow"><span class="tbd-metric__label">Usual price</span><span class="tbd-metric__value" id="rWas"></span></div>
       <div class="tbd-metric"><span class="tbd-metric__label">Your guess</span><span class="tbd-metric__value" id="rGuess"></span></div>
       <div class="tbd-metric"><span class="tbd-metric__label">Off by</span><span class="tbd-metric__value" id="rDiff"></span></div>
@@ -189,10 +189,24 @@
   var STEEP = 1.5; // same curve as tbdonline.in/spendle: half or double the price scores ~354
   var $ = function (id) { return document.getElementById(id); };
 
+  var MIX = "MIX", MIX_KEY = "spendle:MIX";
   function keyFor(code) {
+    if (code === MIX) return MIX_KEY;
     return "spendle:" + code + ":" + SST.fingerprint(CFG.markets[code].products.slice(0, 5).map(function (p) { return [p.name, p.price]; }));
   }
-  if (/[?&]reset\b/.test(location.search)) ORDER.forEach(function (c) { SST.clear(keyFor(c)); });
+  if (/[?&]reset\b/.test(location.search)) ORDER.concat(MIX).forEach(function (c) { SST.clear(keyFor(c)); });
+
+  /* Mixed basket: one product per category, each from a random market. Fresh draw every play. */
+  function mixBasket() {
+    var cats = CFG.markets[ORDER[0]].products.slice(0, 5).map(function (p) { return p.category; });
+    return cats.map(function (cat) {
+      var pool = [];
+      ORDER.forEach(function (code) {
+        CFG.markets[code].products.forEach(function (p) { if (p.category === cat) pool.push(Object.assign({ mk: code }, p)); });
+      });
+      return pool[Math.floor(Math.random() * pool.length)];
+    });
+  }
 
   var input = $("price"), form = $("guessForm"), reveal = $("reveal");
   var M = null, MK = "", ITEMS = [], KEY = "";
@@ -231,6 +245,7 @@
 
   /* ---- Market picker ---- */
   function savedFor(code) {
+    if (code === MIX) return null; // the mix is replayable; only its best score is kept
     var s = SST.load(keyFor(code));
     return s && s.scores && s.scores.length === CFG.markets[code].products.slice(0, 5).length ? s : null;
   }
@@ -239,6 +254,13 @@
     $("game").hidden = true; $("picker").hidden = false;
     $("snap").textContent = CFG.snapshot || "";
     var box = $("mkts"); box.innerHTML = "";
+    var mb = document.createElement("button"); mb.type = "button"; mb.className = "mkt";
+    mb.innerHTML = '<span class="mkt__code">ALL</span><span class="mkt__name">All markets</span><span class="mkt__site">Random mix · $ £ €</span><span class="mkt__state"></span>';
+    var best = (SST.load(MIX_KEY) || {}).best;
+    if (best != null) { mb.children[3].textContent = "Best " + num(best); mb.children[3].classList.add("played"); }
+    else mb.children[3].textContent = "Play →";
+    mb.addEventListener("click", function () { start(MIX); });
+    box.appendChild(mb);
     ORDER.forEach(function (code) {
       var m = CFG.markets[code], s = savedFor(code);
       var b = document.createElement("button"); b.type = "button"; b.className = "mkt";
@@ -256,9 +278,9 @@
   }
 
   function start(code) {
-    MK = code; M = CFG.markets[code]; ITEMS = M.products.slice(0, 5); KEY = keyFor(code);
-    $("cur").textContent = SYMBOL[M.currency] || M.currency;
-    input.setAttribute("aria-label", "Your Black Friday price guess in " + M.currency);
+    MK = code; KEY = keyFor(code);
+    ITEMS = code === MIX ? mixBasket() : CFG.markets[code].products.slice(0, 5).map(function (p) { return Object.assign({ mk: code }, p); });
+    M = CFG.markets[ITEMS[0].mk];
     $("picker").hidden = true; $("game").hidden = false;
     var saved = savedFor(code);
     if (saved) {
@@ -289,7 +311,10 @@
 
   function showProduct() {
     var p = ITEMS[round];
-    $("chip").textContent = MK + " · " + p.category;
+    M = CFG.markets[p.mk];
+    $("cur").textContent = SYMBOL[M.currency] || M.currency;
+    input.setAttribute("aria-label", "Your Cyber Week price guess in " + M.currency);
+    $("chip").textContent = p.mk + " · " + p.category;
     $("round").textContent = "Round " + (round + 1) + " / " + ITEMS.length;
     $("pName").textContent = p.name;
     $("pVariant").textContent = p.variant || "";
@@ -349,7 +374,10 @@
     round++;
     pips();
     if (round === ITEMS.length) {
-      SST.save(KEY, { scores: scores, guesses: guesses });
+      if (MK === MIX) {
+        var prev = SST.load(MIX_KEY) || {};
+        SST.save(MIX_KEY, { best: Math.max(prev.best || 0, total()), last: total() });
+      } else SST.save(KEY, { scores: scores, guesses: guesses });
       SST.track("sst_game_complete", { game: "spendle", market: MK, score: total() });
     }
   }
@@ -361,7 +389,7 @@
 
   function shareText() {
     return [
-      "SST Spendle 🛒 Black Friday · " + MK,
+      "SST Spendle 🛒 Cyber Week · " + (MK === MIX ? "All markets" : MK),
       num(total()) + " / 5,000",
       scores.map(function (s) { return BAND_EMOJI[band(s)]; }).join(""),
       "",
@@ -374,31 +402,35 @@
     var list = document.createElement("ul"); list.className = "roundlist";
     ITEMS.forEach(function (p, i) {
       var li = document.createElement("li");
-      var a = document.createElement("span"); a.textContent = p.category + " · " + money(p.price);
+      var a = document.createElement("span"); a.textContent = (MK === MIX ? p.mk + " · " : "") + p.category + " · " + money(p.price, CFG.markets[p.mk]);
       var b = document.createElement("span"); b.textContent = (scores[i] || 0) + " pts";
       li.appendChild(a); li.appendChild(b); list.appendChild(li);
     });
-    var others = ORDER.filter(function (c) { return c !== MK && !savedFor(c); });
-    if (others.length) {
-      var again = document.createElement("button"); again.type = "button"; again.className = "tbd-btn tbd-btn--ghost";
-      again.innerHTML = "Play another market (" + others.join(", ") + ') <span aria-hidden="true">&rarr;</span>';
-      again.style.width = "100%"; again.style.justifyContent = "center"; again.style.marginBottom = "8px";
-      var wrap = document.createElement("div"); wrap.appendChild(list); wrap.appendChild(again);
-      again.addEventListener("click", function () {
-        var ov = document.querySelector(".sst-overlay"); if (ov) ov.parentNode.removeChild(ov);
-        document.body.style.overflow = ""; SST.modalOpen = false;
-        showPicker();
-      });
-      list = wrap;
+    var wrap = document.createElement("div"); wrap.appendChild(list);
+    function closeThen(fn) {
+      var ov = document.querySelector(".sst-overlay"); if (ov) ov.parentNode.removeChild(ov);
+      document.body.style.overflow = ""; SST.modalOpen = false;
+      fn();
     }
+    function addBtn(html, fn) {
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "tbd-btn tbd-btn--ghost";
+      btn.innerHTML = html + ' <span aria-hidden="true">&rarr;</span>';
+      btn.style.width = "100%"; btn.style.justifyContent = "center"; btn.style.marginBottom = "8px";
+      btn.addEventListener("click", function () { closeThen(fn); });
+      wrap.appendChild(btn);
+    }
+    if (MK === MIX) addBtn("Shuffle a new mix", function () { start(MIX); });
+    var others = ORDER.filter(function (c) { return c !== MK && !savedFor(c); });
+    if (others.length) addBtn("Play another market (" + others.join(", ") + ")", showPicker);
+    else if (MK !== MIX) addBtn("Play the all-markets mix", function () { start(MIX); });
     SST.result({
       game: "spendle",
-      eyebrow: "Result — " + M.name,
+      eyebrow: "Result — " + (MK === MIX ? "All markets" : M.name),
       title: t >= 4000 ? "Priced in." : t >= 3000 ? "Sharp eye." : t >= 2000 ? "In the range." : "Off the shelf.",
-      metricLabel: "Score · " + MK,
+      metricLabel: "Score · " + (MK === MIX ? "Mix" : MK),
       metric: num(t) + " / 5,000",
       metricTone: t >= 2500 ? "up" : "down",
-      extra: list,
+      extra: wrap,
       shareText: shareText()
     });
   }
@@ -406,13 +438,13 @@
   function howTo(first) {
     SST.howTo({
       eyebrow: "03 — How to play",
-      title: "Spendle: Black Friday",
-      intro: "Four SodaStream stores: US, UK, Germany and France. Pick one, then guess what five products sold for on Black Friday.",
+      title: "Spendle: Cyber Week",
+      intro: "Four SodaStream stores: US, UK, Germany and France. Pick one, or play All markets for a random mix, then guess what five products sold for in the week after Black Friday.",
       steps: [
         "Each basket has one product from each category: a machine, CO2, flavours, bottles and an accessory.",
         "Type your price in the store's currency and lock it in. You have " + (ROUND_MS / 1000) + " seconds per product.",
         "Up to 1,000 points a round. Being 2× too high scores the same as 2× too low.",
-        "Five rounds, 5,000 points. Each market is scored on its own, so you can play all four."
+        "Five rounds, 5,000 points. Each market is scored on its own, so you can play all four. All markets pulls each product from a random store, in that store's currency, and you can reshuffle it as often as you like."
       ],
       meaning: CFG.meaning,
       scoring: "Points · out of 5,000",
