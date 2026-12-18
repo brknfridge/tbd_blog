@@ -12,6 +12,7 @@ module.exports = function (eleventyConfig) {
   // Spendle is a Vite app: `npm run build:spendle` builds it, Eleventy just ships it.
   eleventyConfig.addPassthroughCopy({ "spendle-app/dist": "spendle" });
   eleventyConfig.addPassthroughCopy("robots.txt");
+  eleventyConfig.addPassthroughCopy("whoop-meals");
 
   // Server-side only — Vercel runs these, Eleventy must not bundle them.
   eleventyConfig.ignores.add("api");
