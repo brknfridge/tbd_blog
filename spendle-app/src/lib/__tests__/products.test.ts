@@ -3,16 +3,17 @@ import { eligible, inPool, MANDATORY } from "../quiz";
 import { dailyQuiz, addDays } from "../dailyChallenge";
 
 describe("product database", () => {
-  it("keeps the 50 launch products and adds three 100-product refreshes, all with unique ids", () => {
+  it("keeps the 50 launch products and adds four 100-product refreshes, all with unique ids", () => {
     expect(inPool(PRODUCTS, 1)).toHaveLength(50);
     expect(inPool(PRODUCTS, 2)).toHaveLength(100);
     expect(inPool(PRODUCTS, 3)).toHaveLength(100);
     expect(inPool(PRODUCTS, 4)).toHaveLength(100);
-    expect(new Set(PRODUCTS.map((p) => p.id)).size).toBe(350);
+    expect(inPool(PRODUCTS, 5)).toHaveLength(100);
+    expect(new Set(PRODUCTS.map((p) => p.id)).size).toBe(450);
   });
 
   it("splits each refresh 30 / 20 / 30 / 20 across categories", () => {
-    for (const pool of [2, 3, 4]) {
+    for (const pool of [2, 3, 4, 5]) {
       const n = (c: string) => inPool(PRODUCTS, pool).filter((p) => p.category === c).length;
       expect([n("grocery"), n("beauty"), n("luxury"), n("one_off")], `pool ${pool}`).toEqual([30, 20, 30, 20]);
     }

@@ -23,6 +23,7 @@ export const POOLS: readonly { pool: number; from: string }[] = [
   { pool: 2, from: "2026-11-24" },
   { pool: 3, from: "2026-12-01" },
   { pool: 4, from: "2026-12-10" },
+  { pool: 5, from: "2026-12-19" },
 ];
 
 /** How many past endless games' products to avoid repeating. */
