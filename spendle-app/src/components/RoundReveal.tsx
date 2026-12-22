@@ -50,7 +50,7 @@ export function RoundReveal({ result, isLast, onNext }: Props) {
           <span className="sp-reveal__num sp-reveal__num--guess">{missed ? "—" : formatINR(guess)}</span>
         </div>
         <div className="sp-reveal__price">
-          <span className="tbd-label tbd-label--sm tbd-text-muted">Actual price</span>
+          <span className="tbd-label tbd-label--sm tbd-text-muted">{result.priceType === "promotion" ? "Promo price" : "Actual price"}</span>
           <span className="sp-reveal__num">{formatINR(actual)}</span>
           {actualWords && <span className="sp-reveal__words">{actualWords}</span>}
         </div>
@@ -77,7 +77,7 @@ export function RoundReveal({ result, isLast, onNext }: Props) {
       </button>
 
       <p className="sp-reveal__source">
-        {PRICE_TYPE_LABEL[result.priceType] ?? "Price"} via{" "}
+        {result.priceType === "promotion" ? `${result.brand} promo price` : (PRICE_TYPE_LABEL[result.priceType] ?? "Price")} via{" "}
         <a href={result.priceSource} target="_blank" rel="noopener noreferrer">
           {sourceHost(result.priceSource)} <ExternalLink size={11} strokeWidth={1.5} aria-hidden="true" />
         </a>{" "}
