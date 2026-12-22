@@ -19,7 +19,7 @@ export function ScoreCard({ result, index }: { result: RoundResult; index: numbe
         <span className="sp-review__variant">{result.variant}</span>
         <dl className="sp-review__nums">
           <div><dt>Guess</dt><dd>{result.guess === null ? "Missed" : formatINR(result.guess)}</dd></div>
-          <div><dt>Actual</dt><dd>{formatINR(result.actual)}</dd></div>
+          <div><dt>{result.priceType === "promotion" ? "Promo price" : "Actual"}</dt><dd>{formatINR(result.actual)}</dd></div>
           <div><dt>Off by</dt><dd>{result.diffPercent === null ? "—" : formatPercent(result.diffPercent)}</dd></div>
           <div><dt>Score</dt><dd>{result.score}</dd></div>
         </dl>
