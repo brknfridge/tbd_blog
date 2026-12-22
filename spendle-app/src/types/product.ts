@@ -1,6 +1,6 @@
 export type Category = "grocery" | "beauty" | "luxury" | "one_off";
 
-export type PriceType = "MRP" | "official_list" | "ex_showroom" | "asking";
+export type PriceType = "MRP" | "official_list" | "promotion" | "ex_showroom" | "asking";
 
 /** A record in the product database. `priceINR` is the answer. */
 export interface Product {
