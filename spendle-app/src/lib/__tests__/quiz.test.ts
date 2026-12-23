@@ -1,6 +1,7 @@
 import { selectQuiz, InsufficientProductsError, MANDATORY } from "../quiz";
 import { seededRng, mulberry32 } from "../randomizer";
 import { dailyQuiz, istDateKey, challengeNumber, formatChallengeNumber, msUntilNextIstMidnight } from "../dailyChallenge";
+import { PRODUCTS } from "../../data/products";
 import { catalogOf, makeProduct } from "./fixtures";
 
 const catalog = catalogOf({ grocery: 6, beauty: 4, luxury: 5, one_off: 4 });
@@ -60,7 +61,7 @@ describe("daily challenge", () => {
     const b = dailyQuiz([...catalog].reverse(), "2026-11-22").map((q) => q.product.id);
     expect(a).toEqual(b);
     const days = new Set<string>();
-    const current = [...catalog.map((p) => ({ ...p, pool: 5 })), ...catalog.map((p) => ({ ...p, id: "new-" + p.id, pool: 6 }))]; // daily rotation crosses the pool boundary
+    const current = PRODUCTS; // daily rotation crosses the pool boundary
     for (let d = 19; d <= 31; d++) days.add(dailyQuiz(current, `2026-12-${String(d).padStart(2, "0")}`).map((q) => q.product.id).join());
     expect(days.size).toBeGreaterThan(10);
   });
@@ -105,8 +106,8 @@ describe("product pools", () => {
     expect(poolForDate("2026-12-18")).toBe(4);
     expect(poolForDate("2026-12-19")).toBe(5);
     expect(poolForDate("2026-12-23")).toBe(5);
-    expect(poolForDate("2026-12-24")).toBe(6);
-    expect(poolForDate("2027-06-01")).toBe(6);
+    expect(poolForDate("2026-12-24")).toBe(7);
+    expect(poolForDate("2027-06-01")).toBe(7);
   });
 
   it("a daily only ever uses its own date's pool", () => {
@@ -115,7 +116,7 @@ describe("product pools", () => {
     for (const d of ["2026-12-01", "2026-12-09"]) for (const q of dailyQuiz(all, d)) expect(q.product.pool).toBe(3);
     for (const d of ["2026-12-10", "2026-12-18"]) for (const q of dailyQuiz(all, d)) expect(q.product.pool).toBe(4);
     for (const d of ["2026-12-19", "2026-12-23"]) for (const q of dailyQuiz(all, d)) expect(q.product.pool).toBe(5);
-    for (const d of ["2026-12-24", "2026-12-25"]) for (const q of dailyQuiz(all, d)) expect(q.product.pool).toBe(6);
+    for (const d of ["2026-12-24", "2026-12-25"]) for (const q of dailyQuiz(PRODUCTS, d)) expect(inPool(PRODUCTS, 7).some(p => p.id === q.product.id)).toBe(true);
   });
 
   it("a records without a pool count as the launch set", () => {

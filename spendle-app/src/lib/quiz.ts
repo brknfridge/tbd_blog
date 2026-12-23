@@ -1,5 +1,5 @@
 import type { Category, Product } from "../types/product";
-import { POOLS } from "../config";
+import { FAMILIAR_PRODUCT_IDS, POOLS } from "../config";
 import type { Slot } from "../types/game";
 import { shuffle, type Rng } from "./randomizer";
 
@@ -37,6 +37,7 @@ export function latestPool(): number {
 }
 
 export function inPool(products: readonly Product[], pool: number): Product[] {
+  if (pool === 7) return products.filter((p) => FAMILIAR_PRODUCT_IDS.has(p.id));
   return products.filter((p) => productPool(p) === pool);
 }
 
