@@ -40,6 +40,7 @@ Retired pools stay in the database so old results and streak history still rende
 | 3 | `products-2026-12.ts` | 100 products, same split, all active (verified 28 Nov 2026) | 1 Dec 2026 |
 | 4 | `products-2026-12b.ts` | 100 products, same split, all active (verified 9 Dec 2026) | 10 Dec 2026 |
 | 5 | `products-2026-12c.ts` | 100 products, same split, all active (verified 18 Dec 2026) | 19 Dec 2026 |
+| 6 | `products-2026-12d.ts` | 100 products, same split, all active (verified 23 Dec 2026) | 24 Dec 2026 |
 
 Every active record carries `priceINR`, `priceType`, `priceSource` (the page the price was seen
 on) and `verifiedAt`. Unverified records are `active: false` with the reason in `notes`, and the
