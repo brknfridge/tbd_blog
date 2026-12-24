@@ -1,9 +1,26 @@
 // Journal-specific theme, newsletter, sharing and approved pointer / scroll motion.
 (() => {
   const mode = document.getElementById('mode');
+  // Each editorial photograph has a matching after-dark exposure.
+  // Keep the day image as the fallback for future articles without a pair.
+  const nightPhotos = {
+    '/images/journal-meta.webp': '/images/journal-meta-night.webp',
+    '/images/journal-growth.webp': '/images/journal-growth-night.webp',
+    '/images/journal-selling-v2.webp': '/images/journal-selling-night.webp',
+    '/images/journal-hello.webp': '/images/journal-hello-night.webp'
+  };
+  const photoPairs = Array.from(document.querySelectorAll('.pic'), img => {
+    const day = img.getAttribute('src');
+    return { img, day, night: nightPhotos[day] };
+  }).filter(pair => pair.night);
   function setTheme() {
-    document.documentElement.dataset.tbdSurface = mode.checked ? 'dark' : 'paper';
-    try { localStorage.setItem('tbd-theme', mode.checked ? 'dark' : 'paper'); } catch (_) {}
+    const dark = mode.checked;
+    document.documentElement.dataset.tbdSurface = dark ? 'dark' : 'paper';
+    for (const { img, day, night } of photoPairs) {
+      const source = dark ? night : day;
+      if (img.getAttribute('src') !== source) img.setAttribute('src', source);
+    }
+    try { localStorage.setItem('tbd-theme', dark ? 'dark' : 'paper'); } catch (_) {}
   }
   try { mode.checked = localStorage.getItem('tbd-theme') === 'dark'; } catch (_) {}
   setTheme();
