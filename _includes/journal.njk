@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T4DT9ES451"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-T4DT9ES451');
+  </script>
+
+  <title>{% if pageTitle %}{{ pageTitle }}{% elif title %}{{ title }} — [tbd]. journal{% else %}[tbd]. journal{% endif %}</title>
+  <meta name="description" content="{{ description or dek or excerpt or site.description }}">
+  <link rel="canonical" href="{{ canonical or (site.url + page.url) }}">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/images/favicon-512.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": {{ (site.url + "/#organization") | dump | safe }},
+        "name": {{ site.publisher | dump | safe }},
+        "url": {{ site.url | dump | safe }}
+      },
+      {
+        "@type": "WebSite",
+        "@id": {{ (site.url + "/#website") | dump | safe }},
+        "name": {{ "[tbd]. journal" | dump | safe }},
+        "description": {{ site.description | dump | safe }},
+        "url": {{ site.url | dump | safe }},
+        "publisher": { "@id": {{ (site.url + "/#organization") | dump | safe }} }
+      }
+    ]
+  }
+  </script>
+
+  <meta name="theme-color" content="#F5F3EE">
+  <link rel="stylesheet" href="/assets/journal.css">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3176842852664324');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=3176842852664324&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<script src="/assets/tbd-pixel.js"></script>
+</head>
+<body class="journal">
+  <header class="journal-header">
+    <a class="logo" href="/blog/" aria-label="[tbd]. journal home">[tbd]<span>. journal</span></a>
+    <div class="action">
+      <a class="link" href="/blog/all/">All articles</a>
+      <label class="theme-toggle" title="Dark mode"><input type="checkbox" id="mode" aria-label="Dark mode"></label>
+    </div>
+  </header>
+  {{ content | safe }}
+  <footer class="journal-footer">
+    <div class="footer-nav"><a class="logo" href="/blog/">[tbd]<span>. journal</span></a><a class="link" href="/blog/all/">All articles →</a></div>
+    <div class="footer-extra">
+      <form id="journal-subscribe" class="newsletter" aria-label="Journal newsletter">
+        <label for="journal-email">Subscribe to the journal</label>
+        <div><input id="journal-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com"><button type="submit" class="button">Subscribe</button></div>
+        <p class="form-message" role="status"></p>
+      </form>
+      <nav aria-label="Footer"><a class="link" href="/blog/about/">About</a><a class="link" href="mailto:connect@tbdonline.in">Contact</a></nav>
+    </div>
+  </footer>
+  <div id="pointer" aria-hidden="true"></div>
+  <div id="toast" role="status" class="journal-toast"></div>
+  <script src="/assets/journal.js"></script>
+</body>
+</html>
