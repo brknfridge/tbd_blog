@@ -1,0 +1,27 @@
+---
+layout: journal.njk
+pageTitle: "All articles — [tbd]. journal"
+description: "Read all articles from [tbd]. journal."
+permalink: /blog/all/
+---
+{% set allPosts = collections.posts %}
+{% set featured = allPosts | first %}
+<main class="collection">
+  <h1>All articles</h1>
+  {% if featured %}
+    <a href="{{ featured.url }}" class="lead">
+      <img class="pic" src="{{ featured.data.journalImage }}" alt="" fetchpriority="high">
+      <div class="story-copy"><h2>{{ featured.data.title }}</h2><p>{{ featured.data.dek or featured.data.excerpt }}</p><span class="button">Read article →</span></div>
+    </a>
+  {% endif %}
+  <section class="grid" aria-label="Remaining articles">
+    {% for post in allPosts %}
+      {% if not loop.first %}
+      <a href="{{ post.url }}">
+        <img class="pic" src="{{ post.data.journalImage }}" alt="" loading="lazy">
+        <div class="story-copy"><h2>{{ post.data.title }}</h2><p>{{ post.data.dek or post.data.excerpt }}</p><span class="button">Read article →</span></div>
+      </a>
+      {% endif %}
+    {% endfor %}
+  </section>
+</main>
