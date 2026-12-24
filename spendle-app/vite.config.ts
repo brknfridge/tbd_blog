@@ -47,9 +47,28 @@ function linkDesignSystem(): Plugin {
   };
 }
 
+// Meta Pixel's <noscript> fallback belongs in <head>, but Vite's HTML parser
+// rejects an <img> there. Injecting after parsing sidesteps that.
+function pixelNoscript(): Plugin {
+  return {
+    name: "meta-pixel-noscript",
+    transformIndexHtml: {
+      order: "post",
+      handler: () => [
+        {
+          tag: "noscript",
+          children:
+            '<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=3176842852664324&ev=PageView&noscript=1" />',
+          injectTo: "head" as const,
+        },
+      ],
+    },
+  };
+}
+
 export default defineConfig({
   base: "/spendle/",
-  plugins: [react(), serveDesignSystem(), linkDesignSystem()],
+  plugins: [react(), serveDesignSystem(), linkDesignSystem(), pixelNoscript()],
   build: { outDir: "dist", assetsDir: "assets", target: "es2019" },
   test: { environment: "jsdom", globals: true },
 });

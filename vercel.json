@@ -4,6 +4,8 @@
   "outputDirectory": "_site",
   "trailingSlash": true,
   "redirects": [
+    { "source": "/", "missing": [{ "type": "host", "value": "sst.tbdonline.in" }], "destination": "/blog/", "permanent": false },
+    { "source": "/services/", "destination": "/blog/", "permanent": false },
     { "source": "/about/", "destination": "/blog/about/", "permanent": true },
     { "source": "/p/:slug/", "destination": "/blog/p/:slug/", "permanent": true },
     { "source": "/match-calculator/", "destination": "/matchle/", "permanent": true }

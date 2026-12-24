@@ -4,8 +4,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("_ds");
   eleventyConfig.addPassthroughCopy("images");
   eleventyConfig.addPassthroughCopy("assets");
-  eleventyConfig.addPassthroughCopy("index.html");
-  eleventyConfig.addPassthroughCopy("services");
   eleventyConfig.addPassthroughCopy("wordle");
   eleventyConfig.addPassthroughCopy("matchle");
   eleventyConfig.addPassthroughCopy("sst");
