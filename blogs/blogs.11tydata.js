@@ -2,7 +2,7 @@
 const photos = {
   "meta-ads-getting-started-2026": ["meta", "A founder reviews advertising performance on a phone and laptop."],
   "how-to-grow-your-brand": ["growth", "A founder arranges product and packaging prototypes."],
-  "getting-started": ["selling", "Products and parcels being packed at an independent business."],
+  "getting-started": ["selling-v2", "A smiling founder hands a packaged order across a shop counter."],
   "hello-world": ["hello", "A founder's workspace with a laptop, notebook and product sample."],
 };
 module.exports = {
