@@ -101,3 +101,5 @@ body.journal{--journal-film:contrast(.95) saturate(.86) brightness(1.085) sepia(
 .journal .pic,.journal .copy img{filter:var(--journal-film)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.journal .pic:hover,.journal .lead:hover .pic{filter:var(--journal-film) blur(3px)}}
 @media(prefers-reduced-motion:reduce){.journal .pic:hover,.journal .lead:hover .pic{filter:var(--journal-film)}}
+/* Keep the founder's face in the wide Getting Started crop in both themes. */
+.reader .pic:is([src$="journal-selling-v2.webp"],[src$="journal-selling-night.webp"]){object-position:center 30%}
