@@ -10,7 +10,7 @@ permalink: /blog/all/
   <h1>All articles</h1>
   {% if featured %}
     <a href="{{ featured.url }}" class="lead">
-      <img class="pic" src="{{ featured.data.journalImage }}" alt="" fetchpriority="high">
+      <img class="pic" src="{{ featured.data.journalImage }}" {% if featured.data.journalImageSrcset %}srcset="{{ featured.data.journalImageSrcset }}" sizes="(max-width: 720px) 173vw, (max-width: 1600px) 90vw, 1440px"{% endif %} alt="" fetchpriority="high">
       <div class="story-copy"><h2>{{ featured.data.title }}</h2><p>{{ featured.data.dek or featured.data.excerpt }}</p><span class="button">Read article →</span></div>
     </a>
   {% endif %}
@@ -18,7 +18,7 @@ permalink: /blog/all/
     {% for post in allPosts %}
       {% if not loop.first %}
       <a href="{{ post.url }}">
-        <img class="pic" src="{{ post.data.journalImage }}" alt="" loading="lazy">
+        <img class="pic" src="{{ post.data.journalImage }}" {% if post.data.journalImageSrcset %}srcset="{{ post.data.journalImageSrcset }}" sizes="(max-width: 720px) 90vw, (max-width: 1600px) 44vw, 704px"{% endif %} alt="" loading="lazy">
         <div class="story-copy"><h2>{{ post.data.title }}</h2><p>{{ post.data.dek or post.data.excerpt }}</p><span class="button">Read article →</span></div>
       </a>
       {% endif %}
