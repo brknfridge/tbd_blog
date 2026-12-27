@@ -1,0 +1,220 @@
+:root{
+  --paper:#F5F3EE; --ink:#141310; --muted:#6f6c64; --faint:#a8a49a;
+  --rule:#d8d4c9; --blue:#1f4bff; --red:#c8201f; --emerald:#0e7c5a;
+  --plate:color-mix(in srgb,var(--ink) 5%,var(--paper));
+  --serif:"EB Garamond",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --pad:clamp(20px,4vw,56px);
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#111110;--ink:#ece9e1;--muted:#9b978d;--faint:#5d5a53;--rule:#2c2b28}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:19px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--blue);outline-offset:5px}
+.per{color:var(--blue)}
+/* The three TBD accents, used minimally: one small dot each. */
+.tri{display:inline-flex;gap:5px;vertical-align:1px;margin-right:10px}
+.tri i{width:5px;height:5px;border-radius:50%}
+.tri i:nth-child(1){background:var(--blue)}
+.tri i:nth-child(2){background:var(--red)}
+.tri i:nth-child(3){background:var(--emerald)}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+
+/* Metadata is the jewellery: one size, mono, uppercase, everywhere. */
+.meta{font-family:var(--mono);font-size:11px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase}
+.meta .dim{color:var(--faint)}
+
+/* Two structural hairlines run the length of the page: the indent and the rail. */
+.guides{position:fixed;inset:0;pointer-events:none;z-index:0}
+.guides i{position:absolute;top:0;bottom:0;width:1px;background:var(--rule);opacity:.55}
+.guides i:first-child{left:calc(var(--pad) + (100vw - 2*var(--pad)) * 2 / 12)}
+.guides i:last-child{left:calc(var(--pad) + (100vw - 2*var(--pad)) * 9 / 12)}
+@media(max-width:860px){.guides{display:none}}
+
+.wrap{position:relative;z-index:1;padding:0 var(--pad)}
+/* Content lives in columns 3-10. The margins stay empty on purpose. */
+.col{margin-left:calc((100vw - 2*var(--pad)) * 2 / 12);width:calc((100vw - 2*var(--pad)) * 7 / 12)}
+@media(max-width:860px){.col{margin-left:0;width:auto}}
+
+/* Header */
+header{position:absolute;top:0;left:0;right:0;z-index:3}
+.header-in{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-top:26px}
+.wordmark{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em}
+header nav{display:flex;gap:clamp(18px,3vw,40px)}
+header nav a{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:4px 0;transition:color .15s}
+header nav a:hover{color:var(--ink)}
+header nav a[aria-current="page"]{color:var(--ink)}
+header nav a[aria-current="page"]::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--blue);margin-left:7px;vertical-align:2px}
+.clock{margin:0;color:var(--muted);white-space:nowrap}
+.clock b{color:var(--ink);font-weight:500}
+@media(max-width:640px){.clock{display:none}}
+
+/* Hero - the top half is empty. That is the design. */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.hero h1{
+  margin:0 0 clamp(40px,6vh,72px);font-weight:400;
+  font-size:clamp(72px,11vw,172px);line-height:.94;letter-spacing:-.018em;
+  max-width:9em;
+}
+.hero h1 em{font-style:italic}
+.hero .lede{margin:0 0 clamp(48px,7vh,84px);font-size:clamp(20px,1.7vw,24px);line-height:1.45;color:var(--muted);max-width:26em}
+.folio{
+  border-top:1px solid var(--rule);padding:14px 0 22px;
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);
+}
+
+/* Right-rail index, pinned to the hero's empty half */
+.rail{
+  position:absolute;top:26vh;right:var(--pad);width:calc((100vw - 2*var(--pad)) * 2 / 12);
+  border-top:1px solid var(--ink);
+}
+.rail a{
+  display:flex;justify-content:space-between;gap:16px;padding:12px 0;
+  border-bottom:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  transition:padding-left .25s ease,color .15s;
+}
+.rail a:hover{padding-left:8px;color:var(--blue)}
+.rail a .n{color:var(--faint)}
+@media(max-width:860px){
+  /* The header nav carries the index on small screens; the rail would only repeat it. */
+  .rail{display:none}
+}
+
+/* Sections - one gesture each */
+section{padding:clamp(96px,16vh,180px) 0 clamp(110px,18vh,200px)}
+.kicker{display:flex;justify-content:space-between;gap:20px;color:var(--muted);margin:0 0 clamp(56px,9vh,104px)}
+.kicker .n{color:var(--ink)}
+.entry h2{
+  margin:0;font-weight:400;letter-spacing:-.015em;line-height:1.02;
+  font-size:clamp(44px,5.6vw,88px);max-width:11em;
+}
+.entry h2 a{background-image:linear-gradient(var(--blue),var(--blue));background-size:0% 1px;background-repeat:no-repeat;background-position:0 97%;transition:background-size .4s ease}
+.entry h2 a:hover{background-size:100% 1px}
+.entry .dek{margin:36px 0 0;font-size:clamp(20px,1.7vw,24px);line-height:1.5;color:var(--muted);max-width:30em}
+.entry .row{
+  margin:56px 0 0;padding-top:16px;border-top:1px solid var(--rule);
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);
+}
+.entry .row .links{display:flex;gap:clamp(20px,3vw,40px);flex-wrap:wrap}
+.go{color:var(--ink);font-weight:500}
+.go .arr{display:inline-block;transition:transform .2s ease}
+.go:hover{color:var(--blue)}
+.go:hover .arr{transform:translateX(4px)}
+
+/* Play - the one inversion on the page */
+.play{background:var(--ink);color:var(--paper)}
+.play .kicker,.play .entry .dek,.play .entry .row{color:var(--faint)}
+.play .kicker .n,.play .go{color:var(--paper)}
+.play .entry .row{border-top-color:color-mix(in srgb,var(--paper) 22%,transparent)}
+.play .entry h2{font-size:clamp(72px,11vw,172px);line-height:.94}
+.play .go:hover{color:var(--blue)}
+
+/* About */
+.about p{margin:0;font-size:clamp(34px,4vw,58px);line-height:1.18;letter-spacing:-.012em;max-width:16em}
+.about p em{font-style:italic}
+.about p + p{margin-top:1.1em;color:var(--muted)}
+
+/* Journal - visual, but never more than two columns in a fold.
+   Text beside illustration, sides alternating, stacking on phones.
+   Homepage stays text-only; these rules serve /blog only. */
+.duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,5vw,88px);align-items:end}
+.duo>*{min-width:0}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr);gap:36px}}
+.fig{margin:0;min-width:0}
+.fig .frame{overflow:hidden;border:1px solid var(--rule);width:100%}
+.fig img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.19,1,.22,1)}
+.fig:hover img{transform:scale(1.025)}
+.fig figcaption{display:flex;justify-content:space-between;gap:20px;padding:12px 0 0;color:var(--muted)}
+@media (prefers-color-scheme:dark){.fig img,.plate img{filter:brightness(.94)}}
+.journal-hero{min-height:100svh;padding-top:clamp(104px,15vh,160px)}
+.journal-hero .duo{flex:1}
+.journal-hero h1{margin:0 0 clamp(32px,5vh,56px);font-size:clamp(64px,8.4vw,140px);max-width:none}
+.journal-hero .lede{margin:0 0 clamp(40px,6vh,72px);max-width:24em}
+.journal-hero .fig .frame{height:min(54svh,580px)}
+.journal-hero .fig img{object-position:50% 82%}
+.journal-hero .folio{margin-top:clamp(36px,6vh,64px)}
+.journal-rail{position:static;width:auto;margin-top:26px}
+.journal-rail a{padding:11px 0}
+@media(max-width:860px){
+  .journal-hero{min-height:0}
+  .journal-hero .fig .frame{height:auto;aspect-ratio:1/1}
+  .journal-hero .fig img{object-position:50% 100%}
+  .journal-rail{display:block}
+}
+.index{padding-top:clamp(64px,10vh,120px)}
+.index-list{border-top:1px solid var(--ink)}
+.index-item{
+  display:grid;grid-template-columns:4fr 8fr;gap:clamp(32px,5vw,80px);align-items:center;
+  padding:clamp(40px,6vh,64px) 0;border-bottom:1px solid var(--rule);
+}
+.index-item.flip{grid-template-columns:8fr 4fr}
+.index-item.flip .plate{order:2}
+.index-item .top{display:flex;justify-content:space-between;gap:20px;color:var(--muted);margin:0 0 22px}
+.index-item .top .n{color:var(--ink)}
+.index-item h2{
+  margin:0;font-weight:400;letter-spacing:-.015em;line-height:1.04;
+  font-size:clamp(34px,4vw,60px);max-width:13em;
+  background-image:linear-gradient(var(--blue),var(--blue));background-size:0% 1px;background-repeat:no-repeat;background-position:0 97%;
+  transition:background-size .4s ease;
+  display:inline;
+}
+.index-item:hover h2{background-size:100% 1px}
+.index-item .dek{margin:22px 0 0;font-size:clamp(19px,1.6vw,22px);line-height:1.5;color:var(--muted);max-width:30em}
+.index-item .read{margin:26px 0 0;color:var(--ink);font-weight:500}
+.index-item .read .arr{display:inline-block;transition:transform .2s ease}
+.index-item:hover .read{color:var(--blue)}
+.index-item:hover .read .arr{transform:translateX(4px)}
+/* Entry plates: every entry gets one illustration from the same template
+   (docs/blog-illustration-prompt.md). */
+.plate{aspect-ratio:4/3;overflow:hidden;border:1px solid var(--rule);background:var(--plate);position:relative}
+.plate img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .8s cubic-bezier(.19,1,.22,1)}
+.index-item:hover .plate img{transform:scale(1.03)}
+.plate .tag{position:absolute;left:14px;bottom:12px;color:var(--muted);background:var(--paper);padding:3px 8px}
+@media(max-width:860px){
+  .index-item,.index-item.flip{grid-template-columns:1fr;gap:28px}
+  .index-item.flip .plate{order:0}
+  .plate{aspect-ratio:16/10}
+}
+.journal-end{padding:clamp(80px,13vh,150px) 0 clamp(96px,15vh,170px)}
+.journal-end p{margin:0;font-size:clamp(30px,3.6vw,52px);line-height:1.2;letter-spacing:-.012em;max-width:17em}
+.journal-end p em{font-style:italic}
+.journal-end .row{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted)}
+
+footer{border-top:1px solid var(--rule);padding:20px 0 40px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted)}
+.foot a:hover{color:var(--blue)}
+
+/* The one motion signature: the sentence arrives, line by line, once per view. */
+.hero h1 .line{display:block;overflow:hidden;padding:.08em 0 .2em;margin:-.08em 0 -.2em}
+.hero h1 .line > span{display:block;transform:translateY(110%)}
+body .hero h1 .line > span{animation:rise 1s cubic-bezier(.19,1,.22,1) forwards}
+body .hero h1 .line:nth-child(2) > span{animation-delay:.12s}
+body .hero h1 .line:nth-child(3) > span{animation-delay:.24s}
+@keyframes rise{to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+  .hero h1 .line > span{transform:none}
+}
+
+/* Subscribe (preserved from journal footer) */
+.subscribe{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.subscribe label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.subscribe .fields{display:flex;gap:0;border-bottom:1px solid var(--ink)}
+.subscribe input{background:transparent;border:0;color:var(--ink);font-family:var(--mono);font-size:12px;padding:6px 2px;min-width:200px}
+.subscribe input:focus{outline:none}
+.subscribe button{background:transparent;border:0;color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:6px 2px}
+.subscribe button:hover{color:var(--blue)}
+.subscribe .form-message{font-family:var(--mono);font-size:11px;color:var(--muted);margin:0;width:100%}
+footer .foot{margin-bottom:28px}
