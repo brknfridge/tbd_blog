@@ -32,7 +32,7 @@ layout: journal.njk
   <h1>{{ title }}</h1>
   {% if dek or excerpt %}<p class="deck">{{ dek or excerpt }}</p>{% endif %}
   <div class="byline"><span>{{ author }}</span><time datetime="{{ date | isoDate }}">{{ date | dateDisplay }}</time><span>{{ content | readTime }} min read</span><span id="view-count" data-slug="{{ page.fileSlug }}"></span></div>
-  <img class="pic" src="{{ journalImage }}" alt="{{ journalImageAlt }}" fetchpriority="high">
+  <img class="pic" src="{{ journalImage }}" {% if journalImageSrcset %}srcset="{{ journalImageSrcset }}" sizes="(max-width: 720px) 90vw, (max-width: 1222px) 90vw, 1100px"{% endif %} alt="{{ journalImageAlt }}" fetchpriority="high">
   <article class="copy" id="post-article">{{ content | safe }}</article>
   <div class="copy">
     <div class="share" aria-label="Share this article">

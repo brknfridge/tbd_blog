@@ -11,13 +11,20 @@
   };
   const photoPairs = Array.from(document.querySelectorAll('.pic'), img => {
     const day = img.getAttribute('src');
-    return { img, day, night: nightPhotos[day] };
+    const night = nightPhotos[day];
+    const daySrcset = img.getAttribute('srcset');
+    const nightSrcset = daySrcset && night
+      ? daySrcset.split(day.slice(0, -5)).join(night.slice(0, -5))
+      : null;
+    return { img, day, night, daySrcset, nightSrcset };
   }).filter(pair => pair.night);
   function setTheme() {
     const dark = mode.checked;
     document.documentElement.dataset.tbdSurface = dark ? 'dark' : 'paper';
-    for (const { img, day, night } of photoPairs) {
+    for (const { img, day, night, daySrcset, nightSrcset } of photoPairs) {
       const source = dark ? night : day;
+      const srcset = dark ? nightSrcset : daySrcset;
+      if (srcset && img.getAttribute('srcset') !== srcset) img.setAttribute('srcset', srcset);
       if (img.getAttribute('src') !== source) img.setAttribute('src', source);
     }
     try { localStorage.setItem('tbd-theme', dark ? 'dark' : 'paper'); } catch (_) {}

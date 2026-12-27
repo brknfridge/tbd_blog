@@ -14,6 +14,12 @@ module.exports = {
       const photo = photos[data.page.fileSlug];
       return photo ? `/images/journal-${photo[0]}.webp` : (data.image || "/images/og-brackets.png");
     },
+    journalImageSrcset: (data) => {
+      const photo = photos[data.page.fileSlug];
+      if (!photo) return "";
+      const stem = `/images/journal-${photo[0]}`;
+      return `${stem}-640.webp 640w, ${stem}-960.webp 960w, ${stem}-1200.webp 1200w, ${stem}.webp 1500w`;
+    },
     journalImageAlt: (data) => photos[data.page.fileSlug]?.[1] || "",
   },
 };
