@@ -3,7 +3,7 @@ import { eligible, inPool, MANDATORY } from "../quiz";
 import { dailyQuiz, addDays } from "../dailyChallenge";
 
 describe("product database", () => {
-  it("keeps the 50 launch products and adds five 100-product refreshes plus a curated pool, all with unique ids", () => {
+  it("keeps the 50 launch products and adds five 100-product refreshes plus curated pools, all with unique ids", () => {
     expect(inPool(PRODUCTS, 1)).toHaveLength(50);
     expect(inPool(PRODUCTS, 2)).toHaveLength(100);
     expect(inPool(PRODUCTS, 3)).toHaveLength(100);
@@ -13,11 +13,13 @@ describe("product database", () => {
     expect(eligible(inPool(PRODUCTS, 6))).toHaveLength(100);
     expect(eligible(inPool(PRODUCTS, 7))).toHaveLength(100);
     expect(inPool(PRODUCTS, 7).every(p => Boolean(p.imageUrl))).toBe(true);
+    expect(eligible(inPool(PRODUCTS, 8))).toHaveLength(100);
+    expect(inPool(PRODUCTS, 8).every(p => Boolean(p.imageUrl))).toBe(true);
     expect(new Set(PRODUCTS.map((p) => p.id)).size).toBe(550);
   });
 
   it("splits each refresh 30 / 20 / 30 / 20 across categories", () => {
-    for (const pool of [2, 3, 4, 5, 6, 7]) {
+    for (const pool of [2, 3, 4, 5, 6, 7, 8]) {
       const n = (c: string) => inPool(PRODUCTS, pool).filter((p) => p.category === c).length;
       expect([n("grocery"), n("beauty"), n("luxury"), n("one_off")], `pool ${pool}`).toEqual([30, 20, 30, 20]);
     }
@@ -37,7 +39,7 @@ describe("product database", () => {
   });
 
   it("each pool covers every mandatory category", () => {
-    for (const n of [1, 2, 3, 4, 5, 6, 7]) {
+    for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) {
       const pool = eligible(inPool(PRODUCTS, n));
       for (const c of MANDATORY) expect(pool.some((p) => p.category === c), `pool ${n} ${c}`).toBe(true);
     }
@@ -51,6 +53,17 @@ describe("product database", () => {
     expect(dailyQuiz(PRODUCTS, "2026-12-23").every((q) => q.product.pool === 5)).toBe(true);
     const familiar = new Set(inPool(PRODUCTS, 7).map(p => p.id));
     expect(dailyQuiz(PRODUCTS, "2026-12-24").every(q => familiar.has(q.product.id))).toBe(true);
+  });
+
+  it("rotates to a distinct year-end pool without touching earlier daily challenges", () => {
+    const previousPool = new Set(inPool(PRODUCTS, 7).map(p => p.id));
+    const historical = new Set(Array.from({ length: 37 }, (_, i) =>
+      dailyQuiz(PRODUCTS, addDays("2026-11-22", i))).flat().map(q => q.product.id));
+    const yearEnd = new Set(inPool(PRODUCTS, 8).map(p => p.id));
+    expect(yearEnd.size).toBe(100);
+    expect([...yearEnd].every(id => !previousPool.has(id) && !historical.has(id))).toBe(true);
+    expect(dailyQuiz(PRODUCTS, "2026-12-28").every(q => previousPool.has(q.product.id))).toBe(true);
+    expect(dailyQuiz(PRODUCTS, "2026-12-29").every(q => yearEnd.has(q.product.id))).toBe(true);
   });
 
   it("can build a valid daily quiz for every day of the next year", () => {

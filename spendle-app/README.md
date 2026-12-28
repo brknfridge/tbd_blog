@@ -42,6 +42,7 @@ Retired pools stay in the database so old results and streak history still rende
 | 5 | `products-2026-12c.ts` | 100 products, same split, all active (verified 18 Dec 2026) | 19 Dec 2026 |
 | 6 | `products-2026-12d.ts` | 100 products, same split, all active (verified 23 Dec 2026) | Endless only (23 Dec 2026) |
 | 7 | `FAMILIAR_PRODUCT_IDS` in `src/config.ts` | 100 recognisable products from existing verified records; same split | 24 Dec 2026 |
+| 8 | `YEAR_END_PRODUCT_IDS` in `src/config.ts` | 100 different recognisable products from existing verified records; no overlap with pool 7 or historical daily challenges through 28 Dec | 29 Dec 2026 |
 
 Every active record carries `priceINR`, `priceType`, `priceSource` (the page the price was seen
 on) and `verifiedAt`. Unverified records are `active: false` with the reason in `notes`, and the
