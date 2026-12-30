@@ -15,9 +15,9 @@
       "num": "02",
       "id": "r2",
       "name": "The picture round",
-      "lede": "Five zoomed-in Bollywood faces, then ten films from a single frame.",
+      "lede": "Five Bollywood stars, one eye each. Then classic films from a single frame, with four options.",
       "rules": [
-        "15 pictures",
+        "14 pictures",
         "2 points each"
       ]
     },
@@ -239,53 +239,147 @@
   "films": [
     {
       "industry": "Hollywood",
-      "film": "Inception",
-      "year": "2010"
+      "film": "The Wizard of Oz",
+      "year": "1939",
+      "img": "01",
+      "opts": [
+        "Alice in Wonderland",
+        "The Wizard of Oz",
+        "Mary Poppins",
+        "The Sound of Music"
+      ],
+      "a": 1,
+      "note": "Judy Garland as Dorothy, with the Lion, the Scarecrow and the Tin Man. Hollywood, 1939.",
+      "credit": "NBC Television Network",
+      "license": "Public domain"
     },
     {
       "industry": "Bollywood",
-      "film": "Dilwale Dulhania Le Jayenge",
-      "year": "1995"
+      "film": "Awaara",
+      "year": "1951",
+      "img": "02",
+      "opts": [
+        "Shree 420",
+        "Barsaat",
+        "Awaara",
+        "Sangam"
+      ],
+      "a": 2,
+      "note": "Raj Kapoor directs and stars, opposite Nargis. Bollywood, 1951.",
+      "credit": "R. K. Films",
+      "license": "Public domain"
     },
     {
       "industry": "Hollywood",
-      "film": "Titanic",
-      "year": "1997"
+      "film": "Breakfast at Tiffany's",
+      "year": "1961",
+      "img": "03",
+      "opts": [
+        "Funny Face",
+        "My Fair Lady",
+        "Sabrina",
+        "Breakfast at Tiffany's"
+      ],
+      "a": 3,
+      "note": "Audrey Hepburn as Holly Golightly. Hollywood, 1961.",
+      "credit": "Paramount Pictures, trailer",
+      "license": "Public domain"
     },
     {
       "industry": "Bollywood",
-      "film": "Sholay",
-      "year": "1975"
+      "film": "Mother India",
+      "year": "1957",
+      "img": "04",
+      "opts": [
+        "Mother India",
+        "Do Bigha Zamin",
+        "Naya Daur",
+        "Madhumati"
+      ],
+      "a": 0,
+      "note": "Nargis as Radha, directed by Mehboob Khan. Bollywood, 1957.",
+      "credit": "Mehboob Productions",
+      "license": "Public domain"
     },
     {
       "industry": "Hollywood",
-      "film": "The Dark Knight",
-      "year": "2008"
+      "film": "Roman Holiday",
+      "year": "1953",
+      "img": "05",
+      "opts": [
+        "La Dolce Vita",
+        "Roman Holiday",
+        "Charade",
+        "An Affair to Remember"
+      ],
+      "a": 1,
+      "note": "Audrey Hepburn and Gregory Peck on a Vespa in Rome. Hollywood, 1953.",
+      "credit": "Paramount Pictures, trailer",
+      "license": "Public domain"
     },
     {
       "industry": "Bollywood",
-      "film": "3 Idiots",
-      "year": "2009"
+      "film": "Mahal",
+      "year": "1949",
+      "img": "06",
+      "opts": [
+        "Madhumati",
+        "Bees Saal Baad",
+        "Mahal",
+        "Woh Kaun Thi?"
+      ],
+      "a": 2,
+      "note": "Ashok Kumar stars. The film made Madhubala and Lata Mangeshkar famous. Bollywood, 1949.",
+      "credit": "Bombay Talkies",
+      "license": "Public domain"
     },
     {
       "industry": "Hollywood",
-      "film": "Forrest Gump",
-      "year": "1994"
+      "film": "Psycho",
+      "year": "1960",
+      "img": "07",
+      "opts": [
+        "Vertigo",
+        "The Birds",
+        "Rear Window",
+        "Psycho"
+      ],
+      "a": 3,
+      "note": "Janet Leigh as Marion Crane, directed by Alfred Hitchcock. Hollywood, 1960.",
+      "credit": "Paramount Pictures",
+      "license": "Public domain"
     },
     {
       "industry": "Bollywood",
-      "film": "Zindagi Na Milegi Dobara",
-      "year": "2011"
+      "film": "Aan",
+      "year": "1952",
+      "img": "08",
+      "opts": [
+        "Aan",
+        "Anarkali",
+        "Baiju Bawra",
+        "Naya Daur"
+      ],
+      "a": 0,
+      "note": "Dilip Kumar in Mehboob Khan's Technicolor adventure. Bollywood, 1952.",
+      "credit": "Mehboob Productions",
+      "license": "Public domain"
     },
     {
       "industry": "Hollywood",
-      "film": "The Matrix",
-      "year": "1999"
-    },
-    {
-      "industry": "Bollywood",
-      "film": "Lagaan",
-      "year": "2001"
+      "film": "The Gold Rush",
+      "year": "1925",
+      "img": "09",
+      "opts": [
+        "Modern Times",
+        "The Kid",
+        "The Gold Rush",
+        "City Lights"
+      ],
+      "a": 2,
+      "note": "Charlie Chaplin dines on a boiled boot. Hollywood, 1925.",
+      "credit": "United Artists",
+      "license": "Public domain"
     }
   ],
   "links": [
@@ -469,8 +563,8 @@
           "a": "Dhanno"
         },
         {
-          "q": "Which 1957 film was India's first nominee for the Oscar for Best Foreign Language Film?",
-          "a": "Mother India"
+          "q": "Which 1960 epic, starring Dilip Kumar and Madhubala, took more than a decade to make?",
+          "a": "Mughal-e-Azam"
         },
         {
           "q": "Released in 1931, which film was India's first talkie?",
@@ -668,6 +762,51 @@
       "Peacock",
       "Kandukuru Nagarjun",
       "CC BY 2.0"
+    ],
+    [
+      "Film: The Wizard of Oz",
+      "NBC Television Network",
+      "Public domain"
+    ],
+    [
+      "Film: Awaara",
+      "R. K. Films",
+      "Public domain"
+    ],
+    [
+      "Film: Breakfast at Tiffany's",
+      "Paramount Pictures, trailer",
+      "Public domain"
+    ],
+    [
+      "Film: Mother India",
+      "Mehboob Productions",
+      "Public domain"
+    ],
+    [
+      "Film: Roman Holiday",
+      "Paramount Pictures, trailer",
+      "Public domain"
+    ],
+    [
+      "Film: Mahal",
+      "Bombay Talkies",
+      "Public domain"
+    ],
+    [
+      "Film: Psycho",
+      "Paramount Pictures",
+      "Public domain"
+    ],
+    [
+      "Film: Aan",
+      "Mehboob Productions",
+      "Public domain"
+    ],
+    [
+      "Film: The Gold Rush",
+      "United Artists",
+      "Public domain"
     ]
   ]
 }

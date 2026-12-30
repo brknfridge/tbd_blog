@@ -20,8 +20,8 @@
   Q.gk.forEach((x, i) => slides.push({ type: 'mc', r: '01', kick: esc(Q.rounds[0].name), tag: `Question ${pad(i + 1)} / ${Q.gk.length}`, pts: '1 point', steps: 1, x }));
   slides.push({ type: 'score', r: '01' });
   divider('02');
-  Q.celebs.forEach((x, i) => slides.push({ type: 'celeb', r: '02', kick: 'The picture round' + SEP + 'Zoomed in', tag: `Picture ${pad(i + 1)} / 15`, pts: '2 points', steps: 1, x }));
-  Q.films.forEach((x, i) => slides.push({ type: 'film', r: '02', kick: 'The picture round' + SEP + esc(x.industry), tag: `Picture ${pad(i + 6)} / 15`, pts: '2 points', steps: 1, x, i }));
+  Q.celebs.forEach((x, i) => slides.push({ type: 'celeb', r: '02', kick: 'The picture round' + SEP + 'Zoomed in', tag: `Picture ${pad(i + 1)} / ${5 + Q.films.length}`, pts: '2 points', steps: 1, x }));
+  Q.films.forEach((x, i) => slides.push({ type: 'film', r: '02', kick: 'The picture round' + SEP + esc(x.industry), tag: `Picture ${pad(i + 6)} / ${5 + Q.films.length}`, pts: '2 points', steps: 1, x, i }));
   slides.push({ type: 'score', r: '02' });
   divider('03');
   Q.links.forEach((x, i) => slides.push({ type: 'link', r: '03', kick: 'Connections', tag: `Set ${pad(i + 1)} / ${Q.links.length}`, pts: '5 or 3 points', steps: 2, x }));
@@ -77,8 +77,10 @@
         <div class="frame zoom"><img${on ? ' class="full"' : ''} src="/images/quiz/${c.img}.jpg" alt="${on ? esc(c.name) : 'A zoomed-in photograph'}" style="--zt:${zt};--ft:${ft}"></div></div>`;
     },
     film: (s, on) => `${kick(s.r, s.kick, s.tag)}
-      <div class="view duo${on ? ' on' : ''}"><div><h2 class="question">${dot('Name the film from this frame.')}</h2>${on ? '' : `<p class="lede">A ${esc(s.x.industry)} film.</p>`}${answer({ a: s.x.film, note: `${s.x.industry}, ${s.x.year}.` }, s.x.film.length > 12 ? 'small' : 'mid')}</div>
-        <div class="frame still"><img src="/images/quiz/films/${pad(s.i + 1)}.jpg" alt="A still from a film"><p class="ph"><b>Frame ${pad(s.i + 1)}</b><span class="meta">Still to be added</span></p></div></div>`,
+      <div class="view duo filmq${on ? ' on' : ''}"><div><h2 class="question">${dot('Name the film.')}</h2>
+        <ol class="opts one">${s.x.opts.map((o, j) => `<li class="${on ? (j === s.x.a ? 'right' : 'wrong') : ''}"><span class="meta k">${'ABCD'[j]}</span><span class="t">${esc(o)}${on && j === s.x.a ? '<span class="per">.</span>' : ''}</span></li>`).join('')}</ol>
+        <p class="note reveal">${esc(s.x.note)}</p></div>
+        <div class="frame still"><img src="/images/quiz/films/${s.x.img}.jpg" alt="A frame from a classic film"></div></div>`,
     link: (s, on, step) => `${kick(s.r, s.kick, s.tag)}
       <div class="view"><div class="linkhead"><h2${step === 2 ? ' class="new"' : ''}>${step === 2 ? dot(s.x.a) : 'What links these pictures?'}</h2><p class="meta${step === 2 ? ' new' : ''}">${step === 2 ? esc(s.x.note) : step === 1 ? '3 points now' : '5 points now'}</p></div>
         <div class="trio">${s.x.items.map(([img, label], j) => { const wait = j === 2 && step === 0; return `<figure><div class="frame${wait ? ' wait' : ''}">${wait ? '?' : `<img${j === 2 && step === 1 ? ' class="new"' : ''} src="/images/quiz/${img}.jpg" alt="${step === 2 ? esc(label) : 'Picture ' + (j + 1)}">`}</div><figcaption class="meta"><span class="n">${pad(j + 1)}</span>${step === 2 ? '&nbsp;&nbsp;-&nbsp;&nbsp;' + esc(label) : ''}</figcaption></figure>`; }).join('')}</div></div>`,
