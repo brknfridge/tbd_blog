@@ -1,0 +1,46 @@
+---
+permalink: /quiz/play/
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>The quiz, live — [tbd].</title>
+  <meta name="description" content="A games-night quiz in five rounds.">
+  <link rel="canonical" href="{{ site.url }}/quiz/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon-180.png">
+  <meta name="theme-color" content="#F5F3EE">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/quiz.css">
+</head>
+<body>
+<header class="bar meta">
+  <a class="wordmark" href="/quiz/" aria-label="Back to the quiz index">[tbd]<span class="per">.</span></a>
+  <span class="where" id="where"></span>
+  <nav aria-label="Quiz controls">
+    <button type="button" id="btn-rounds" aria-expanded="false" aria-controls="menu">Rounds</button>
+    <button type="button" id="btn-fs">Full screen</button>
+  </nav>
+</header>
+<nav class="menu meta" id="menu" hidden aria-label="Jump to a round"></nav>
+<main class="stage" id="stage" aria-live="polite"></main>
+<footer class="folio meta">
+  <span id="folio-left"></span>
+  <span class="ctl">
+    <button type="button" id="btn-prev" aria-label="Previous">&larr; Back</button>
+    <button type="button" id="btn-next" aria-label="Next">Next &rarr;</button>
+  </span>
+  <span id="folio-right"></span>
+</footer>
+<noscript><p style="padding:40px">The quiz needs JavaScript to run.</p></noscript>
+<script>window.QUIZ = {{ quiz | dump | safe }};</script>
+<script src="/assets/quiz.js"></script>
+</body>
+</html>
