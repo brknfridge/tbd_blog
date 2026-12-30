@@ -76,7 +76,7 @@ src="https://www.facebook.com/tr?id=3176842852664324&ev=PageView&noscript=1"
   <a class="wordmark" href="/" aria-label="tbd - home">[tbd]<span class="per">.</span></a>
   <p class="meta clock" aria-label="Current time in Mumbai">Mumbai&nbsp;&nbsp;<b id="clock">--:--</b>&nbsp;&nbsp;IST</p>
   <nav aria-label="Primary">
-    <a href="/blog/"{% if page.url == "/blog/" %} aria-current="page"{% endif %}>Journal</a>
+    <a href="/blog/"{% if page.url == "/blog/" %} aria-current="page"{% elif page.url == "/blog/all/" %} aria-current="true"{% endif %}>Journal</a>
     <a href="/spendle/">Play</a>
     <a href="/blog/about/">About</a>
   </nav>

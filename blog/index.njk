@@ -4,17 +4,8 @@ pageTitle: "The journal. — [tbd]."
 description: "A growth journal. Essays on marketing that compounds."
 ---
 {% set allPosts = collections.posts %}
-{# One screen-print plate per article, mapped by file slug.
-   Template prompt: docs/blog-illustration-prompt.md
-   New articles: add a line here (or set `illustration:` in front matter).
-   Unmapped articles fall back to the reading chair so the index never breaks. #}
-{% set illustrations = {
-  "meta-ads-getting-started-2026": "/assets/blog-illustrations/billboard.svg",
-  "how-to-grow-your-brand": "/assets/blog-illustrations/growth-levers.svg",
-  "getting-started": "/assets/blog-illustrations/where-to-sell.svg",
-  "hello-world": "/assets/blog-illustrations/hello-world.svg"
-} %}
-{% set fallbackIllustration = "/assets/blog-illustrations/reading-chair.svg" %}
+{# Each article's screen-print plate is post.data.plate, mapped by file slug in
+   blogs/blogs.11tydata.js and shared with /blog/all/. #}
 <div class="wrap hero journal-hero">
   <div class="duo">
     <div>
@@ -47,7 +38,7 @@ description: "A growth journal. Essays on marketing that compounds."
   <p class="kicker meta"><span><span class="n">01-{{ allPosts.length | padNum }}</span>&nbsp;&nbsp;-&nbsp;&nbsp;All entries</span><span>Newest first</span></p>
   <div class="index-list">
     {% for post in allPosts %}
-    {% set plate = post.data.illustration or illustrations[post.fileSlug] or fallbackIllustration %}
+    {% set plate = post.data.plate %}
     <a class="index-item{% if loop.index0 % 2 == 1 %} flip{% endif %}"{% if loop.first %} id="latest"{% endif %} href="{{ post.url }}">
       <div class="plate">
         <img src="{{ plate }}" alt="" loading="lazy">
