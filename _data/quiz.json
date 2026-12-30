@@ -15,9 +15,9 @@
       "num": "02",
       "id": "r2",
       "name": "The picture round",
-      "lede": "Five Bollywood stars, one eye each. Then classic films from a single frame, with four options.",
+      "lede": "Five Bollywood stars, one eye each. Then ten recent films, each from one picture clue: a real place, person or thing from the story.",
       "rules": [
-        "14 pictures",
+        "15 pictures",
         "2 points each"
       ]
     },
@@ -239,147 +239,163 @@
   "films": [
     {
       "industry": "Hollywood",
-      "film": "The Wizard of Oz",
-      "year": "1939",
+      "film": "Oppenheimer",
+      "year": "2023",
       "img": "01",
       "opts": [
-        "Alice in Wonderland",
-        "The Wizard of Oz",
-        "Mary Poppins",
-        "The Sound of Music"
+        "Dunkirk",
+        "Oppenheimer",
+        "Tenet",
+        "Darkest Hour"
       ],
       "a": 1,
-      "note": "Judy Garland as Dorothy, with the Lion, the Scarecrow and the Tin Man. Hollywood, 1939.",
-      "credit": "NBC Television Network",
+      "note": "The Trinity test, the first atomic explosion, July 1945. Hollywood, 2023.",
+      "credit": "Jack W. Aeby",
       "license": "Public domain"
     },
     {
       "industry": "Bollywood",
-      "film": "Awaara",
-      "year": "1951",
+      "film": "Zindagi Na Milegi Dobara",
+      "year": "2011",
       "img": "02",
       "opts": [
-        "Shree 420",
-        "Barsaat",
-        "Awaara",
-        "Sangam"
+        "Dil Dhadakne Do",
+        "Queen",
+        "Zindagi Na Milegi Dobara",
+        "Tamasha"
       ],
       "a": 2,
-      "note": "Raj Kapoor directs and stars, opposite Nargis. Bollywood, 1951.",
-      "credit": "R. K. Films",
-      "license": "Public domain"
+      "note": "La Tomatina, the tomato festival in Buñol, Spain. Bollywood, 2011.",
+      "credit": "Graham McLellan",
+      "license": "CC BY 2.0"
     },
     {
       "industry": "Hollywood",
-      "film": "Breakfast at Tiffany's",
-      "year": "1961",
+      "film": "Gravity",
+      "year": "2013",
       "img": "03",
       "opts": [
-        "Funny Face",
-        "My Fair Lady",
-        "Sabrina",
-        "Breakfast at Tiffany's"
+        "Ad Astra",
+        "First Man",
+        "Passengers",
+        "Gravity"
       ],
       "a": 3,
-      "note": "Audrey Hepburn as Holly Golightly. Hollywood, 1961.",
-      "credit": "Paramount Pictures, trailer",
+      "note": "Astronaut Bruce McCandless floating free of the shuttle, 1984. Hollywood, 2013.",
+      "credit": "NASA",
       "license": "Public domain"
     },
     {
       "industry": "Bollywood",
-      "film": "Mother India",
-      "year": "1957",
+      "film": "Chennai Express",
+      "year": "2013",
       "img": "04",
       "opts": [
-        "Mother India",
-        "Do Bigha Zamin",
-        "Naya Daur",
-        "Madhumati"
+        "Chennai Express",
+        "Raanjhanaa",
+        "2 States",
+        "Highway"
       ],
       "a": 0,
-      "note": "Nargis as Radha, directed by Mehboob Khan. Bollywood, 1957.",
-      "credit": "Mehboob Productions",
-      "license": "Public domain"
+      "note": "Dudhsagar Falls on the Goa-Karnataka border, where the train stops. Bollywood, 2013.",
+      "credit": "Hsp wiki",
+      "license": "CC BY-SA 4.0"
     },
     {
       "industry": "Hollywood",
-      "film": "Roman Holiday",
-      "year": "1953",
+      "film": "Joker",
+      "year": "2019",
       "img": "05",
       "opts": [
-        "La Dolce Vita",
-        "Roman Holiday",
-        "Charade",
-        "An Affair to Remember"
+        "The Batman",
+        "Joker",
+        "Birdman",
+        "The Dark Knight Rises"
       ],
       "a": 1,
-      "note": "Audrey Hepburn and Gregory Peck on a Vespa in Rome. Hollywood, 1953.",
-      "credit": "Paramount Pictures, trailer",
-      "license": "Public domain"
+      "note": "The stairs in the Bronx where Arthur Fleck dances. Hollywood, 2019.",
+      "credit": "Dcastillo4070",
+      "license": "CC BY-SA 4.0"
     },
     {
       "industry": "Bollywood",
-      "film": "Mahal",
-      "year": "1949",
+      "film": "Bajrangi Bhaijaan",
+      "year": "2015",
       "img": "06",
       "opts": [
-        "Madhumati",
-        "Bees Saal Baad",
-        "Mahal",
-        "Woh Kaun Thi?"
+        "Raazi",
+        "Uri: The Surgical Strike",
+        "Bajrangi Bhaijaan",
+        "Ek Tha Tiger"
       ],
       "a": 2,
-      "note": "Ashok Kumar stars. The film made Madhubala and Lata Mangeshkar famous. Bollywood, 1949.",
-      "credit": "Bombay Talkies",
-      "license": "Public domain"
+      "note": "The Wagah border crossing between India and Pakistan. Bollywood, 2015.",
+      "credit": "Ministry of External Affairs",
+      "license": "GODL-India"
     },
     {
       "industry": "Hollywood",
-      "film": "Psycho",
-      "year": "1960",
+      "film": "La La Land",
+      "year": "2016",
       "img": "07",
       "opts": [
-        "Vertigo",
-        "The Birds",
-        "Rear Window",
-        "Psycho"
+        "Once Upon a Time in Hollywood",
+        "Whiplash",
+        "Babylon",
+        "La La Land"
       ],
       "a": 3,
-      "note": "Janet Leigh as Marion Crane, directed by Alfred Hitchcock. Hollywood, 1960.",
-      "credit": "Paramount Pictures",
-      "license": "Public domain"
+      "note": "Griffith Observatory in Los Angeles, where Mia and Sebastian dance among the stars. Hollywood, 2016.",
+      "credit": "Matthew Field",
+      "license": "CC BY 2.5"
     },
     {
       "industry": "Bollywood",
-      "film": "Aan",
-      "year": "1952",
+      "film": "Gully Boy",
+      "year": "2019",
       "img": "08",
       "opts": [
-        "Aan",
-        "Anarkali",
-        "Baiju Bawra",
-        "Naya Daur"
+        "Gully Boy",
+        "Super 30",
+        "Article 15",
+        "Andhadhun"
       ],
       "a": 0,
-      "note": "Dilip Kumar in Mehboob Khan's Technicolor adventure. Bollywood, 1952.",
-      "credit": "Mehboob Productions",
-      "license": "Public domain"
+      "note": "Dharavi in Mumbai, home of Murad. Bollywood, 2019.",
+      "credit": "YGLvoices",
+      "license": "CC BY 2.0"
     },
     {
       "industry": "Hollywood",
-      "film": "The Gold Rush",
-      "year": "1925",
+      "film": "Interstellar",
+      "year": "2014",
       "img": "09",
       "opts": [
-        "Modern Times",
-        "The Kid",
-        "The Gold Rush",
-        "City Lights"
+        "Arrival",
+        "Dune",
+        "Interstellar",
+        "The Martian"
       ],
       "a": 2,
-      "note": "Charlie Chaplin dines on a boiled boot. Hollywood, 1925.",
-      "credit": "United Artists",
-      "license": "Public domain"
+      "note": "The first photograph of a real black hole, 2019. The film's one is called Gargantua. Hollywood, 2014.",
+      "credit": "Event Horizon Telescope",
+      "license": "CC BY 4.0"
+    },
+    {
+      "industry": "Bollywood",
+      "film": "Bhaag Milkha Bhaag",
+      "year": "2013",
+      "img": "10",
+      "opts": [
+        "Paan Singh Tomar",
+        "Bhaag Milkha Bhaag",
+        "M.S. Dhoni: The Untold Story",
+        "Dangal"
+      ],
+      "a": 1,
+      "note": "Milkha Singh, the Flying Sikh, played by Farhan Akhtar. Bollywood, 2013.",
+      "credit": "Sanyam Bahga",
+      "license": "CC BY-SA 3.0"
     }
   ],
   "links": [
@@ -764,49 +780,54 @@
       "CC BY 2.0"
     ],
     [
-      "Film: The Wizard of Oz",
-      "NBC Television Network",
+      "Film: Oppenheimer",
+      "Jack W. Aeby",
       "Public domain"
     ],
     [
-      "Film: Awaara",
-      "R. K. Films",
+      "Film: Zindagi Na Milegi Dobara",
+      "Graham McLellan",
+      "CC BY 2.0"
+    ],
+    [
+      "Film: Gravity",
+      "NASA",
       "Public domain"
     ],
     [
-      "Film: Breakfast at Tiffany's",
-      "Paramount Pictures, trailer",
-      "Public domain"
+      "Film: Chennai Express",
+      "Hsp wiki",
+      "CC BY-SA 4.0"
     ],
     [
-      "Film: Mother India",
-      "Mehboob Productions",
-      "Public domain"
+      "Film: Joker",
+      "Dcastillo4070",
+      "CC BY-SA 4.0"
     ],
     [
-      "Film: Roman Holiday",
-      "Paramount Pictures, trailer",
-      "Public domain"
+      "Film: Bajrangi Bhaijaan",
+      "Ministry of External Affairs",
+      "GODL-India"
     ],
     [
-      "Film: Mahal",
-      "Bombay Talkies",
-      "Public domain"
+      "Film: La La Land",
+      "Matthew Field",
+      "CC BY 2.5"
     ],
     [
-      "Film: Psycho",
-      "Paramount Pictures",
-      "Public domain"
+      "Film: Gully Boy",
+      "YGLvoices",
+      "CC BY 2.0"
     ],
     [
-      "Film: Aan",
-      "Mehboob Productions",
-      "Public domain"
+      "Film: Interstellar",
+      "Event Horizon Telescope",
+      "CC BY 4.0"
     ],
     [
-      "Film: The Gold Rush",
-      "United Artists",
-      "Public domain"
+      "Film: Bhaag Milkha Bhaag",
+      "Sanyam Bahga",
+      "CC BY-SA 3.0"
     ]
   ]
 }

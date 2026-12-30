@@ -77,10 +77,10 @@
         <div class="frame zoom"><img${on ? ' class="full"' : ''} src="/images/quiz/${c.img}.jpg" alt="${on ? esc(c.name) : 'A zoomed-in photograph'}" style="--zt:${zt};--ft:${ft}"></div></div>`;
     },
     film: (s, on) => `${kick(s.r, s.kick, s.tag)}
-      <div class="view duo filmq${on ? ' on' : ''}"><div><h2 class="question">${dot('Name the film.')}</h2>
+      <div class="view duo filmq${on ? ' on' : ''}"><div><h2 class="question">${'Which film is this a clue to?'}</h2>
         <ol class="opts one">${s.x.opts.map((o, j) => `<li class="${on ? (j === s.x.a ? 'right' : 'wrong') : ''}"><span class="meta k">${'ABCD'[j]}</span><span class="t">${esc(o)}${on && j === s.x.a ? '<span class="per">.</span>' : ''}</span></li>`).join('')}</ol>
         <p class="note reveal">${esc(s.x.note)}</p></div>
-        <div class="frame still"><img src="/images/quiz/films/${s.x.img}.jpg" alt="A frame from a classic film"></div></div>`,
+        <div class="frame still"><img src="/images/quiz/films/${s.x.img}.jpg" alt="A picture clue to a film"></div></div>`,
     link: (s, on, step) => `${kick(s.r, s.kick, s.tag)}
       <div class="view"><div class="linkhead"><h2${step === 2 ? ' class="new"' : ''}>${step === 2 ? dot(s.x.a) : 'What links these pictures?'}</h2><p class="meta${step === 2 ? ' new' : ''}">${step === 2 ? esc(s.x.note) : step === 1 ? '3 points now' : '5 points now'}</p></div>
         <div class="trio">${s.x.items.map(([img, label], j) => { const wait = j === 2 && step === 0; return `<figure><div class="frame${wait ? ' wait' : ''}">${wait ? '?' : `<img${j === 2 && step === 1 ? ' class="new"' : ''} src="/images/quiz/${img}.jpg" alt="${step === 2 ? esc(label) : 'Picture ' + (j + 1)}">`}</div><figcaption class="meta"><span class="n">${pad(j + 1)}</span>${step === 2 ? '&nbsp;&nbsp;-&nbsp;&nbsp;' + esc(label) : ''}</figcaption></figure>`; }).join('')}</div></div>`,
