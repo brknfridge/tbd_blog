@@ -15,7 +15,7 @@
       "num": "02",
       "id": "r2",
       "name": "The picture round",
-      "lede": "Five Bollywood stars, one eye each. Then ten recent films, each from one picture clue: a real place, person or thing from the story.",
+      "lede": "Five Bollywood stars, one eye each. Then ten recent films from a single frame, with four options.",
       "rules": [
         "15 pictures",
         "2 points each"
@@ -249,9 +249,9 @@
         "Darkest Hour"
       ],
       "a": 1,
-      "note": "The Trinity test, the first atomic explosion, July 1945. Hollywood, 2023.",
-      "credit": "Jack W. Aeby",
-      "license": "Public domain"
+      "note": "Cillian Murphy as J. Robert Oppenheimer. Hollywood, 2023.",
+      "credit": "its studio",
+      "license": "film still"
     },
     {
       "industry": "Bollywood",
@@ -265,9 +265,9 @@
         "Tamasha"
       ],
       "a": 2,
-      "note": "La Tomatina, the tomato festival in Buñol, Spain. Bollywood, 2011.",
-      "credit": "Graham McLellan",
-      "license": "CC BY 2.0"
+      "note": "Hrithik Roshan and Katrina Kaif at La Tomatina. Bollywood, 2011.",
+      "credit": "its studio",
+      "license": "film still"
     },
     {
       "industry": "Hollywood",
@@ -281,9 +281,9 @@
         "Gravity"
       ],
       "a": 3,
-      "note": "Astronaut Bruce McCandless floating free of the shuttle, 1984. Hollywood, 2013.",
-      "credit": "NASA",
-      "license": "Public domain"
+      "note": "Sandra Bullock, adrift. Hollywood, 2013.",
+      "credit": "its studio",
+      "license": "film still"
     },
     {
       "industry": "Bollywood",
@@ -297,9 +297,9 @@
         "Highway"
       ],
       "a": 0,
-      "note": "Dudhsagar Falls on the Goa-Karnataka border, where the train stops. Bollywood, 2013.",
-      "credit": "Hsp wiki",
-      "license": "CC BY-SA 4.0"
+      "note": "Shah Rukh Khan and Deepika Padukone at the station. Bollywood, 2013.",
+      "credit": "its studio",
+      "license": "film still"
     },
     {
       "industry": "Hollywood",
@@ -313,9 +313,9 @@
         "The Dark Knight Rises"
       ],
       "a": 1,
-      "note": "The stairs in the Bronx where Arthur Fleck dances. Hollywood, 2019.",
-      "credit": "Dcastillo4070",
-      "license": "CC BY-SA 4.0"
+      "note": "Joaquin Phoenix on the stairs in the Bronx. Hollywood, 2019.",
+      "credit": "its studio",
+      "license": "film still"
     },
     {
       "industry": "Bollywood",
@@ -329,9 +329,9 @@
         "Ek Tha Tiger"
       ],
       "a": 2,
-      "note": "The Wagah border crossing between India and Pakistan. Bollywood, 2015.",
-      "credit": "Ministry of External Affairs",
-      "license": "GODL-India"
+      "note": "Adnan Sami sings the qawwali Bhar Do Jholi Meri. Bollywood, 2015.",
+      "credit": "its studio",
+      "license": "film still"
     },
     {
       "industry": "Hollywood",
@@ -345,9 +345,9 @@
         "La La Land"
       ],
       "a": 3,
-      "note": "Griffith Observatory in Los Angeles, where Mia and Sebastian dance among the stars. Hollywood, 2016.",
-      "credit": "Matthew Field",
-      "license": "CC BY 2.5"
+      "note": "Emma Stone, before the party. Hollywood, 2016.",
+      "credit": "its studio",
+      "license": "film still"
     },
     {
       "industry": "Bollywood",
@@ -361,9 +361,9 @@
         "Andhadhun"
       ],
       "a": 0,
-      "note": "Dharavi in Mumbai, home of Murad. Bollywood, 2019.",
-      "credit": "YGLvoices",
-      "license": "CC BY 2.0"
+      "note": "Siddhant Chaturvedi as MC Sher. Bollywood, 2019.",
+      "credit": "its studio",
+      "license": "film still"
     },
     {
       "industry": "Hollywood",
@@ -377,9 +377,9 @@
         "Thor: Ragnarok"
       ],
       "a": 2,
-      "note": "Rocket, the raccoon with the oversized gun. Hollywood, 2014.",
-      "credit": "Rhododendrites",
-      "license": "CC BY-SA 4.0"
+      "note": "Chris Pratt as Star-Lord. Hollywood, 2014.",
+      "credit": "its studio",
+      "license": "film still"
     },
     {
       "industry": "Bollywood",
@@ -393,9 +393,9 @@
         "Dangal"
       ],
       "a": 1,
-      "note": "Milkha Singh, the Flying Sikh, played by Farhan Akhtar. Bollywood, 2013.",
-      "credit": "Sanyam Bahga",
-      "license": "CC BY-SA 3.0"
+      "note": "Rebecca Breeds as Stella. Bollywood, 2013.",
+      "credit": "its studio",
+      "license": "film still"
     }
   ],
   "links": [
@@ -780,54 +780,9 @@
       "CC BY 2.0"
     ],
     [
-      "Film: Oppenheimer",
-      "Jack W. Aeby",
-      "Public domain"
-    ],
-    [
-      "Film: Zindagi Na Milegi Dobara",
-      "Graham McLellan",
-      "CC BY 2.0"
-    ],
-    [
-      "Film: Gravity",
-      "NASA",
-      "Public domain"
-    ],
-    [
-      "Film: Chennai Express",
-      "Hsp wiki",
-      "CC BY-SA 4.0"
-    ],
-    [
-      "Film: Joker",
-      "Dcastillo4070",
-      "CC BY-SA 4.0"
-    ],
-    [
-      "Film: Bajrangi Bhaijaan",
-      "Ministry of External Affairs",
-      "GODL-India"
-    ],
-    [
-      "Film: La La Land",
-      "Matthew Field",
-      "CC BY 2.5"
-    ],
-    [
-      "Film: Gully Boy",
-      "YGLvoices",
-      "CC BY 2.0"
-    ],
-    [
-      "Film: Guardians of the Galaxy",
-      "Rhododendrites",
-      "CC BY-SA 4.0"
-    ],
-    [
-      "Film: Bhaag Milkha Bhaag",
-      "Sanyam Bahga",
-      "CC BY-SA 3.0"
+      "Film stills",
+      "their respective studios",
+      "shown for identification"
     ]
   ]
 }
