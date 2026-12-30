@@ -150,8 +150,8 @@ h1,h2,p{margin:0;font-weight:400}
 
 .opts.one{grid-template-columns:1fr;margin-top:calc(var(--u)*2.2)}
 .filmq .opts li{font-size:calc(var(--u)*2.7);padding:calc(var(--u)*1.15) 0}
-.filmq .question{font-size:calc(var(--u)*4.2)}
-.filmq.on .question{font-size:calc(var(--u)*4.2);color:var(--ink)}
+.filmq .question{font-size:calc(var(--u)*3.4)}
+.filmq.on .question{font-size:calc(var(--u)*3.4);color:var(--ink)}
 .filmq .note{margin-top:calc(var(--u)*1.8);font-style:italic;color:var(--muted);font-size:calc(var(--u)*1.9)}
 .filmq .still{background:#0c0c0b}
 .filmq .still img{object-fit:contain}
