@@ -40,7 +40,7 @@
     'a.go',                                         // "Read the article", "All entries", "Play today"…
     '.entry h2 a',                                  // homepage featured-article and game titles
     'a.index-item',                                 // article plates on /blog/
-    '.collection a.lead', '.collection .grid > a',  // article cards on /blog/all/
+    'a.collection-item',                            // article plates on /blog/all/
     'a.next',                                       // "Read next" at the foot of an article
     '.share a',                                     // X / LinkedIn share links
     '[data-track]'

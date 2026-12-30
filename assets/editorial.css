@@ -53,8 +53,8 @@ header{position:absolute;top:0;left:0;right:0;z-index:3}
 header nav{display:flex;gap:clamp(18px,3vw,40px)}
 header nav a{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:4px 0;transition:color .15s}
 header nav a:hover{color:var(--ink)}
-header nav a[aria-current="page"]{color:var(--ink)}
-header nav a[aria-current="page"]::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--blue);margin-left:7px;vertical-align:2px}
+header nav a[aria-current]{color:var(--ink)}
+header nav a[aria-current]::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--blue);margin-left:7px;vertical-align:2px}
 .clock{margin:0;color:var(--muted);white-space:nowrap}
 .clock b{color:var(--ink);font-weight:500}
 @media(max-width:640px){.clock{display:none}}
@@ -187,9 +187,38 @@ section{padding:clamp(96px,16vh,180px) 0 clamp(110px,18vh,200px)}
   .plate{aspect-ratio:16/10}
 }
 .journal-end{padding:clamp(80px,13vh,150px) 0 clamp(96px,15vh,170px)}
-.journal-end p{margin:0;font-size:clamp(30px,3.6vw,52px);line-height:1.2;letter-spacing:-.012em;max-width:17em}
+.journal-end p:not(.meta){margin:0;font-size:clamp(30px,3.6vw,52px);line-height:1.2;letter-spacing:-.012em;max-width:17em}
 .journal-end p em{font-style:italic}
 .journal-end .row{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted)}
+
+/* /blog/all/ - the collection. Same plates, metadata and title treatment as
+   the /blog/ index, laid out two to a row with the title beneath the plate.
+   Still never more than two columns in a fold. */
+.collection-hero{min-height:min(72svh,780px)}
+@media(max-width:860px){.collection-hero{min-height:64svh}}
+/* Let the first row of plates show above the fold on laptop screens. */
+.collection-hero + .index{padding-top:clamp(40px,6vh,64px)}
+.collection-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,80px);
+  border-top:1px solid var(--ink);
+}
+.collection-item{display:flex;flex-direction:column;padding:clamp(36px,5.5vh,60px) 0;border-bottom:1px solid var(--rule)}
+.collection-item .plate{margin:0 0 26px}
+.collection-item:hover .plate img{transform:scale(1.03)}
+.collection-item .top{display:flex;justify-content:space-between;gap:20px;color:var(--muted);margin:0 0 18px}
+.collection-item .top .n{color:var(--ink)}
+.collection-item h2{margin:0;font-weight:400;letter-spacing:-.015em;line-height:1.06;font-size:clamp(30px,3vw,46px);max-width:14em}
+.collection-item h2 span{
+  background-image:linear-gradient(var(--blue),var(--blue));background-size:0% 1px;background-repeat:no-repeat;background-position:0 97%;
+  transition:background-size .4s ease;
+}
+.collection-item:hover h2 span{background-size:100% 1px}
+.collection-item .dek{margin:18px 0 0;font-size:clamp(18px,1.4vw,21px);line-height:1.5;color:var(--muted);max-width:30em}
+.collection-item .read{margin:auto 0 0;padding-top:24px;color:var(--ink);font-weight:500}
+.collection-item .read .arr{display:inline-block;transition:transform .2s ease}
+.collection-item:hover .read{color:var(--blue)}
+.collection-item:hover .read .arr{transform:translateX(4px)}
+@media(max-width:860px){.collection-grid{grid-template-columns:minmax(0,1fr)}}
 
 footer{border-top:1px solid var(--rule);padding:20px 0 40px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted)}
