@@ -77,7 +77,7 @@
         <div class="frame zoom"><img${on ? ' class="full"' : ''} src="/images/quiz/${c.img}.jpg" alt="${on ? esc(c.name) : 'A zoomed-in photograph'}" style="--zt:${zt};--ft:${ft}"></div></div>`;
     },
     film: (s, on) => `${kick(s.r, s.kick, s.tag)}
-      <div class="view duo filmq${on ? ' on' : ''}"><div><h2 class="question">${'Which film is this a clue to?'}</h2>
+      <div class="view duo filmq${on ? ' on' : ''}"><div><h2 class="question">Which film is this a clue to?</h2>
         <ol class="opts one">${s.x.opts.map((o, j) => `<li class="${on ? (j === s.x.a ? 'right' : 'wrong') : ''}"><span class="meta k">${'ABCD'[j]}</span><span class="t">${esc(o)}${on && j === s.x.a ? '<span class="per">.</span>' : ''}</span></li>`).join('')}</ol>
         <p class="note reveal">${esc(s.x.note)}</p></div>
         <div class="frame still"><img src="/images/quiz/films/${s.x.img}.jpg" alt="A picture clue to a film"></div></div>`,

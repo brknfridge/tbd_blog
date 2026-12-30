@@ -367,19 +367,19 @@
     },
     {
       "industry": "Hollywood",
-      "film": "Interstellar",
+      "film": "Guardians of the Galaxy",
       "year": "2014",
       "img": "09",
       "opts": [
-        "Arrival",
-        "Dune",
-        "Interstellar",
-        "The Martian"
+        "Black Panther",
+        "Ant-Man",
+        "Guardians of the Galaxy",
+        "Thor: Ragnarok"
       ],
       "a": 2,
-      "note": "The first photograph of a real black hole, 2019. The film's one is called Gargantua. Hollywood, 2014.",
-      "credit": "Event Horizon Telescope",
-      "license": "CC BY 4.0"
+      "note": "Rocket, the raccoon with the oversized gun. Hollywood, 2014.",
+      "credit": "Rhododendrites",
+      "license": "CC BY-SA 4.0"
     },
     {
       "industry": "Bollywood",
@@ -820,9 +820,9 @@
       "CC BY 2.0"
     ],
     [
-      "Film: Interstellar",
-      "Event Horizon Telescope",
-      "CC BY 4.0"
+      "Film: Guardians of the Galaxy",
+      "Rhododendrites",
+      "CC BY-SA 4.0"
     ],
     [
       "Film: Bhaag Milkha Bhaag",
