@@ -1,0 +1,673 @@
+{
+  "rounds": [
+    {
+      "num": "01",
+      "id": "r1",
+      "name": "Odd news",
+      "lede": "Twelve true stories, four options each. Only one of them actually happened.",
+      "rules": [
+        "12 questions",
+        "4 options",
+        "1 point each"
+      ]
+    },
+    {
+      "num": "02",
+      "id": "r2",
+      "name": "The picture round",
+      "lede": "Five zoomed-in Bollywood faces, then ten films from a single frame.",
+      "rules": [
+        "15 pictures",
+        "2 points each"
+      ]
+    },
+    {
+      "num": "03",
+      "id": "r3",
+      "name": "Connections",
+      "lede": "Three pictures, one link. Two pictures appear first; name the link early for the bonus.",
+      "rules": [
+        "5 sets",
+        "5 points after two pictures",
+        "3 points after all three"
+      ]
+    },
+    {
+      "num": "04",
+      "id": "r4",
+      "name": "Closest wins",
+      "lede": "Nobody knows the number. Every team writes a guess, the nearest takes it.",
+      "rules": [
+        "10 questions",
+        "3 points for the closest",
+        "5 points if exact"
+      ]
+    },
+    {
+      "num": "05",
+      "id": "r5",
+      "name": "The final",
+      "lede": "Pick a category, pick a price. The higher the points, the harder the question.",
+      "rules": [
+        "20 questions",
+        "100 to 400 points",
+        "No pass-over, no penalty"
+      ]
+    }
+  ],
+  "gk": [
+    {
+      "q": "To measure soil health, scientists buried 1,000 pairs of what in more than 25 countries, then dug them up again?",
+      "opts": [
+        "Socks",
+        "Underpants",
+        "Gloves",
+        "Jeans"
+      ],
+      "a": 1,
+      "note": "The more the cotton has rotted after two months, the livelier the soil. It won a 2026 Ig Nobel prize."
+    },
+    {
+      "q": "A prize-winning study found that the milk proteins of which creature pack about three times the energy of cow's milk?",
+      "opts": [
+        "Camel",
+        "Seal",
+        "Cockroach",
+        "Pigeon"
+      ],
+      "a": 2,
+      "note": "One cockroach species gives birth to live young and feeds them a milk. Ig Nobel prize for chemistry, 2026."
+    },
+    {
+      "q": "Engineers won a 2026 Ig Nobel for 3D printing through an ultra-fine nozzle made from which body part?",
+      "opts": [
+        "A cat's whisker",
+        "A wasp's sting",
+        "A hedgehog's spine",
+        "A mosquito's proboscis"
+      ],
+      "a": 3,
+      "note": "They called it 3D necroprinting."
+    },
+    {
+      "q": "In 2023 an official in Chhattisgarh had about two million litres of water pumped out of a reservoir. What was he trying to get back?",
+      "opts": [
+        "His phone",
+        "His wedding ring",
+        "His car keys",
+        "His dentures"
+      ],
+      "a": 0,
+      "note": "He dropped it while taking a selfie. The pumping took three days and he was suspended."
+    },
+    {
+      "q": "In 2022, thieves posing as irrigation officials spent three days with gas cutters in Rohtas, Bihar. What did they steal?",
+      "opts": [
+        "A canal lock gate",
+        "A 60-foot iron bridge",
+        "A bronze statue",
+        "A power transformer"
+      ],
+      "a": 1,
+      "note": "Villagers even helped, believing the 500-tonne bridge was being officially dismantled."
+    },
+    {
+      "q": "In 2022 a gang in a Gujarat village staged a fake IPL, with farm labourers as players and a Harsha Bhogle mimic on commentary. Punters in which country were they fooling?",
+      "opts": [
+        "Brazil",
+        "Nigeria",
+        "Russia",
+        "Japan"
+      ],
+      "a": 2,
+      "note": "The labourers were paid 400 rupees a match. The league reached its quarter-finals before police arrived."
+    },
+    {
+      "q": "In 2023, police in Morbi, Gujarat found that a gang had been running a fake version of what on a highway bypass for about eighteen months?",
+      "opts": [
+        "A petrol pump",
+        "A police checkpoint",
+        "A weighbridge",
+        "A toll plaza"
+      ],
+      "a": 3,
+      "note": "They undercut the real toll down the road, charging drivers about half the price."
+    },
+    {
+      "q": "In 2022, police in Banka, Bihar discovered that a gang had been running a fake what out of a guest house for eight months?",
+      "opts": [
+        "Police station",
+        "Passport office",
+        "Income tax office",
+        "Courtroom"
+      ],
+      "a": 0,
+      "note": "Complete with uniformed staff on a daily wage of about 500 rupees."
+    },
+    {
+      "q": "In 2021 a Texas lawyer, stuck behind a video filter in an online court hearing, told the judge: \"I'm here live, I'm not a...\" what?",
+      "opts": [
+        "Dog",
+        "Cat",
+        "Rabbit",
+        "Hamster"
+      ],
+      "a": 1,
+      "note": "The judge's reply: \"I can see that.\""
+    },
+    {
+      "q": "In 2022 a British tabloid set up a livestream to see whether Prime Minister Liz Truss would outlast which item from the shops?",
+      "opts": [
+        "A banana",
+        "A tub of yoghurt",
+        "A lettuce",
+        "A pint of milk"
+      ],
+      "a": 2,
+      "note": "The lettuce won. Truss resigned after 45 days."
+    },
+    {
+      "q": "In 2016 the British public was asked to name a new polar research ship. Which name won the vote by a landslide?",
+      "opts": [
+        "Shippy McShipface",
+        "Sir Floats-a-Lot",
+        "HMS Brrr",
+        "Boaty McBoatface"
+      ],
+      "a": 3,
+      "note": "The ship became the RRS Sir David Attenborough. The name went to one of its submarines instead."
+    },
+    {
+      "q": "At the 2024 Paris Olympics, how many points did the Australian breakdancer Raygun score across her three battles?",
+      "opts": [
+        "Zero",
+        "Seven",
+        "Eighteen",
+        "Fifty-four"
+      ],
+      "a": 0,
+      "note": "She lost all three 18-0, kangaroo hop included."
+    }
+  ],
+  "celebs": [
+    {
+      "img": "deepika",
+      "name": "Deepika Padukone",
+      "ar": 1,
+      "cx": 0.638,
+      "cy": 0.318,
+      "frac": 0.09,
+      "fy": 30
+    },
+    {
+      "img": "srk",
+      "name": "Shah Rukh Khan",
+      "ar": 0.857,
+      "cx": 0.445,
+      "cy": 0.317,
+      "frac": 0.121,
+      "fy": 20
+    },
+    {
+      "img": "alia",
+      "name": "Alia Bhatt",
+      "ar": 0.659,
+      "cx": 0.54,
+      "cy": 0.262,
+      "frac": 0.115,
+      "fy": 12
+    },
+    {
+      "img": "amitabh",
+      "name": "Amitabh Bachchan",
+      "ar": 0.721,
+      "cx": 0.488,
+      "cy": 0.287,
+      "frac": 0.1,
+      "fy": 15
+    },
+    {
+      "img": "katrina",
+      "name": "Katrina Kaif",
+      "ar": 0.667,
+      "cx": 0.487,
+      "cy": 0.187,
+      "frac": 0.1,
+      "fy": 8
+    }
+  ],
+  "films": [
+    {
+      "industry": "Hollywood",
+      "film": "Inception",
+      "year": "2010"
+    },
+    {
+      "industry": "Bollywood",
+      "film": "Dilwale Dulhania Le Jayenge",
+      "year": "1995"
+    },
+    {
+      "industry": "Hollywood",
+      "film": "Titanic",
+      "year": "1997"
+    },
+    {
+      "industry": "Bollywood",
+      "film": "Sholay",
+      "year": "1975"
+    },
+    {
+      "industry": "Hollywood",
+      "film": "The Dark Knight",
+      "year": "2008"
+    },
+    {
+      "industry": "Bollywood",
+      "film": "3 Idiots",
+      "year": "2009"
+    },
+    {
+      "industry": "Hollywood",
+      "film": "Forrest Gump",
+      "year": "1994"
+    },
+    {
+      "industry": "Bollywood",
+      "film": "Zindagi Na Milegi Dobara",
+      "year": "2011"
+    },
+    {
+      "industry": "Hollywood",
+      "film": "The Matrix",
+      "year": "1999"
+    },
+    {
+      "industry": "Bollywood",
+      "film": "Lagaan",
+      "year": "2001"
+    }
+  ],
+  "links": [
+    {
+      "a": "Chocolate bars",
+      "note": "Mars, Galaxy and Milky Way.",
+      "items": [
+        [
+          "mars",
+          "Mars"
+        ],
+        [
+          "galaxy",
+          "Galaxy"
+        ],
+        [
+          "milkyway",
+          "Milky Way"
+        ]
+      ]
+    },
+    {
+      "a": "Cricket",
+      "note": "A duck, a bat and the stumps.",
+      "items": [
+        [
+          "duck",
+          "Duck"
+        ],
+        [
+          "bat",
+          "Bat"
+        ],
+        [
+          "stump",
+          "Stump"
+        ]
+      ]
+    },
+    {
+      "a": "Cars",
+      "note": "Jaguar, Volkswagen Beetle and Ford Mustang.",
+      "items": [
+        [
+          "jaguar",
+          "Jaguar"
+        ],
+        [
+          "beetle",
+          "Beetle"
+        ],
+        [
+          "mustang",
+          "Mustang"
+        ]
+      ]
+    },
+    {
+      "a": "Tech companies",
+      "note": "Amazon, Apple and BlackBerry.",
+      "items": [
+        [
+          "amazon",
+          "Amazon"
+        ],
+        [
+          "apple2",
+          "Apple"
+        ],
+        [
+          "blackberry",
+          "Blackberry"
+        ]
+      ]
+    },
+    {
+      "a": "National symbols of India",
+      "note": "The national flower, animal and bird.",
+      "items": [
+        [
+          "lotus",
+          "Lotus"
+        ],
+        [
+          "tiger",
+          "Tiger"
+        ],
+        [
+          "peacock",
+          "Peacock"
+        ]
+      ]
+    }
+  ],
+  "close": [
+    {
+      "q": "In which year did India's first passenger train run, from Bombay to Thane?",
+      "a": "1853",
+      "unit": "",
+      "note": "16 April 1853, a journey of 34 km.",
+      "where": "India"
+    },
+    {
+      "q": "How many runs did Sachin Tendulkar score in Test cricket?",
+      "a": "15,921",
+      "unit": "runs",
+      "note": "Across 200 Tests, the most by any batter.",
+      "where": "India"
+    },
+    {
+      "q": "How tall is the Statue of Unity, in metres?",
+      "a": "182",
+      "unit": "metres",
+      "note": "The tallest statue in the world.",
+      "where": "India"
+    },
+    {
+      "q": "How long is the river Ganga, in kilometres?",
+      "a": "2,525",
+      "unit": "km",
+      "note": "From Gangotri to the Bay of Bengal.",
+      "where": "India"
+    },
+    {
+      "q": "How many elected seats are there in the Lok Sabha?",
+      "a": "543",
+      "unit": "seats",
+      "where": "India"
+    },
+    {
+      "q": "How long is the film Lagaan, in minutes?",
+      "a": "224",
+      "unit": "minutes",
+      "note": "Three hours and forty-four minutes.",
+      "where": "India"
+    },
+    {
+      "q": "In which year was Raja Harishchandra, the first Indian feature film, released?",
+      "a": "1913",
+      "unit": "",
+      "note": "Directed by Dadasaheb Phalke.",
+      "where": "India"
+    },
+    {
+      "q": "How tall is the Burj Khalifa, in metres?",
+      "a": "828",
+      "unit": "metres",
+      "where": "The world"
+    },
+    {
+      "q": "How long is the Great Wall of China, in kilometres?",
+      "a": "21,196",
+      "unit": "km",
+      "note": "The official figure from China's 2012 survey.",
+      "where": "The world"
+    },
+    {
+      "q": "How many elements are there in the periodic table?",
+      "a": "118",
+      "unit": "elements",
+      "note": "Oganesson, number 118, completes the seventh row.",
+      "where": "The world"
+    }
+  ],
+  "points": [
+    100,
+    200,
+    300,
+    400
+  ],
+  "grid": [
+    {
+      "cat": "Bollywood",
+      "qs": [
+        {
+          "q": "Which 1995 film tells the love story of Raj and Simran?",
+          "a": "Dilwale Dulhania Le Jayenge"
+        },
+        {
+          "q": "In Sholay, what is the name of Basanti's horse?",
+          "a": "Dhanno"
+        },
+        {
+          "q": "Which 1957 film was India's first nominee for the Oscar for Best Foreign Language Film?",
+          "a": "Mother India"
+        },
+        {
+          "q": "Released in 1931, which film was India's first talkie?",
+          "a": "Alam Ara"
+        }
+      ]
+    },
+    {
+      "cat": "Cricket",
+      "qs": [
+        {
+          "q": "How many players does each team have on the field in a cricket match?",
+          "a": "Eleven"
+        },
+        {
+          "q": "Who captained India to victory in the 1983 World Cup?",
+          "a": "Kapil Dev"
+        },
+        {
+          "q": "Which Indian bowler took all ten wickets in a Test innings against Pakistan in 1999?",
+          "a": "Anil Kumble",
+          "note": "10 for 74 at the Feroz Shah Kotla, Delhi."
+        },
+        {
+          "q": "Who holds the record for the highest individual score in Test cricket, 400 not out?",
+          "a": "Brian Lara",
+          "note": "Against England in Antigua, 2004."
+        }
+      ]
+    },
+    {
+      "cat": "Food & drink",
+      "qs": [
+        {
+          "q": "What is the main ingredient of guacamole?",
+          "a": "Avocado"
+        },
+        {
+          "q": "Which Italian city is regarded as the birthplace of pizza?",
+          "a": "Naples"
+        },
+        {
+          "q": "Which spice is the most expensive in the world by weight?",
+          "a": "Saffron"
+        },
+        {
+          "q": "Feni, the spirit from Goa, is most famously distilled from which fruit?",
+          "a": "Cashew apple",
+          "note": "Accept cashew. Coconut feni also exists, so accept that too."
+        }
+      ]
+    },
+    {
+      "cat": "World geography",
+      "qs": [
+        {
+          "q": "What is the capital of Australia?",
+          "a": "Canberra"
+        },
+        {
+          "q": "Which two countries share the longest international border in the world?",
+          "a": "Canada and the United States"
+        },
+        {
+          "q": "Which is the largest desert in the world?",
+          "a": "Antarctica",
+          "note": "A desert is defined by low precipitation, not heat. The Sahara is the largest hot desert."
+        },
+        {
+          "q": "Which country has the most islands in the world?",
+          "a": "Sweden",
+          "note": "More than 267,000 of them."
+        }
+      ]
+    },
+    {
+      "cat": "Music",
+      "qs": [
+        {
+          "q": "Freddie Mercury was the lead singer of which band?",
+          "a": "Queen"
+        },
+        {
+          "q": "Which Indian composer won two Oscars for Slumdog Millionaire?",
+          "a": "A. R. Rahman"
+        },
+        {
+          "q": "Which playback singer was known as the Nightingale of India?",
+          "a": "Lata Mangeshkar"
+        },
+        {
+          "q": "Which composer wrote The Four Seasons?",
+          "a": "Antonio Vivaldi"
+        }
+      ]
+    }
+  ],
+  "credits": [
+    [
+      "Deepika Padukone",
+      "Narendra Modi",
+      "CC BY 3.0"
+    ],
+    [
+      "Shah Rukh Khan",
+      "Siebbi",
+      "CC BY 3.0"
+    ],
+    [
+      "Alia Bhatt",
+      "Gabriel Hutchinson",
+      "CC BY-SA 4.0"
+    ],
+    [
+      "Amitabh Bachchan",
+      "Shrinivaskulkarni1388",
+      "CC BY-SA 4.0"
+    ],
+    [
+      "Katrina Kaif",
+      "PR WIRE Silverscreen Media Inc.",
+      "CC BY-SA 3.0"
+    ],
+    [
+      "Mars",
+      "Kevin M. Gill",
+      "CC BY 2.0"
+    ],
+    [
+      "Galaxy",
+      "Lviatour",
+      "CC BY-SA 2.5"
+    ],
+    [
+      "Milky Way",
+      "ESO/Y. Beletsky",
+      "CC BY 4.0"
+    ],
+    [
+      "Duck",
+      "Richard Bartz",
+      "CC BY-SA 2.5"
+    ],
+    [
+      "Bat",
+      "US Government, author unknown",
+      "Public domain"
+    ],
+    [
+      "Stump",
+      "Snowmanradio",
+      "CC BY-SA 3.0"
+    ],
+    [
+      "Jaguar",
+      "USFWS",
+      "Public domain"
+    ],
+    [
+      "Beetle",
+      "Bugboy52.40",
+      "CC BY-SA 3.0"
+    ],
+    [
+      "Mustang",
+      "Ealdgyth",
+      "CC BY-SA 3.0"
+    ],
+    [
+      "Amazon",
+      "CIAT",
+      "CC BY-SA 2.0"
+    ],
+    [
+      "Apple",
+      "fir0002, flagstaffotos",
+      "GFDL 1.2"
+    ],
+    [
+      "Blackberry",
+      "Ragesoss",
+      "CC BY-SA 3.0"
+    ],
+    [
+      "Lotus",
+      "T.Voekler",
+      "CC BY-SA 3.0"
+    ],
+    [
+      "Tiger",
+      "Tisha Mukherjee",
+      "CC BY-SA 4.0"
+    ],
+    [
+      "Peacock",
+      "Kandukuru Nagarjun",
+      "CC BY 2.0"
+    ]
+  ]
+}
