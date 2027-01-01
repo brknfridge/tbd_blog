@@ -109,7 +109,9 @@ describe("product pools", () => {
     expect(poolForDate("2026-12-24")).toBe(7);
     expect(poolForDate("2026-12-28")).toBe(7);
     expect(poolForDate("2026-12-29")).toBe(8);
-    expect(poolForDate("2027-06-01")).toBe(8);
+    expect(poolForDate("2027-01-01")).toBe(8);
+    expect(poolForDate("2027-01-02")).toBe(9);
+    expect(poolForDate("2027-06-01")).toBe(9);
   });
 
   it("a daily only ever uses its own date's pool", () => {

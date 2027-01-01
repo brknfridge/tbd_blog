@@ -1,7 +1,7 @@
 import type { Category, Product } from "../types/product";
-import { FAMILIAR_PRODUCT_IDS, POOLS, YEAR_END_PRODUCT_IDS } from "../config";
+import { FAMILIAR_PRODUCT_IDS, JANUARY_PRODUCT_IDS, POOLS, YEAR_END_PRODUCT_IDS } from "../config";
 import type { Slot } from "../types/game";
-import { shuffle, type Rng } from "./randomizer";
+import { seededRng, shuffle, type Rng } from "./randomizer";
 
 export const MANDATORY: readonly Category[] = ["grocery", "beauty", "luxury", "one_off"];
 
@@ -37,6 +37,7 @@ export function latestPool(): number {
 }
 
 export function inPool(products: readonly Product[], pool: number): Product[] {
+  if (pool === 9) return products.filter((p) => JANUARY_PRODUCT_IDS.has(p.id));
   if (pool === 8) return products.filter((p) => YEAR_END_PRODUCT_IDS.has(p.id));
   if (pool === 7) return products.filter((p) => FAMILIAR_PRODUCT_IDS.has(p.id));
   return products.filter((p) => productPool(p) === pool);
@@ -85,4 +86,37 @@ export function selectQuiz(
   picks.push({ product: wildcard, slot: "wildcard" });
 
   return shuffle(picks, rng);
+}
+
+/** Days in one no-repeat rotation cycle (pool 9 is sized for exactly this). */
+export const ROTATION_DAYS = 30;
+
+/**
+ * No-repeat daily selection for pool 9: each category is seeded-shuffled once per
+ * 30-day cycle, day `offset` takes the next product from every category, and the
+ * wildcard rotates through the categories drawing from the spare products beyond
+ * the first 30. Over one cycle every product in the pool appears exactly once.
+ * Requires at least 38 / 38 / 37 / 37 eligible products in MANDATORY order.
+ */
+export function selectRotatingQuiz(products: readonly Product[], dayOffset: number): QuizPick[] {
+  const pool = eligible(products);
+  const cycle = Math.floor(dayOffset / ROTATION_DAYS);
+  const offset = ((dayOffset % ROTATION_DAYS) + ROTATION_DAYS) % ROTATION_DAYS;
+  const byCategory = new Map<Category, Product[]>();
+  for (const category of MANDATORY) {
+    byCategory.set(
+      category,
+      shuffle(pool.filter((p) => p.category === category), seededRng(`spendle-pool9-${category}-${cycle}`)),
+    );
+  }
+  const picks: QuizPick[] = MANDATORY.map((category) => {
+    const product = byCategory.get(category)![offset];
+    if (!product) throw new InsufficientProductsError([category]);
+    return { product, slot: category };
+  });
+  const wildcardCategory = MANDATORY[offset % MANDATORY.length]!;
+  const wildcard = byCategory.get(wildcardCategory)![ROTATION_DAYS + Math.floor(offset / MANDATORY.length)];
+  if (!wildcard) throw new InsufficientProductsError([wildcardCategory]);
+  picks.push({ product: wildcard, slot: "wildcard" });
+  return shuffle(picks, seededRng(`spendle-pool9-order-${cycle}-${offset}`));
 }
