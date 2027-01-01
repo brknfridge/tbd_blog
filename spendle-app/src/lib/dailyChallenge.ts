@@ -1,7 +1,8 @@
 import { LAUNCH_DATE } from "../config";
 import type { Product } from "../types/product";
 import { seededRng } from "./randomizer";
-import { inPool, poolForDate, selectQuiz, type QuizPick } from "./quiz";
+import { inPool, poolForDate, selectQuiz, selectRotatingQuiz, type QuizPick } from "./quiz";
+import { POOLS } from "../config";
 
 const IST_OFFSET_MS = 330 * 60 * 1000; // India has no DST.
 const DAY_MS = 86_400_000;
@@ -40,5 +41,12 @@ export function msUntilNextIstMidnight(now = Date.now()): number {
 
 /** Identical for every player on the same IST date (given the same database). */
 export function dailyQuiz(products: readonly Product[], dateKey: string): QuizPick[] {
-  return selectQuiz(inPool(products, poolForDate(dateKey)), seededRng(`spendle-daily-${dateKey}`));
+  const pool = poolForDate(dateKey);
+  // Pool 9 rotates without repeats; earlier pools keep their original seeded draw
+  // so historical daily challenges never change.
+  if (pool === 9) {
+    const from = POOLS.find((p) => p.pool === 9)!.from;
+    return selectRotatingQuiz(inPool(products, pool), daysBetween(from, dateKey));
+  }
+  return selectQuiz(inPool(products, pool), seededRng(`spendle-daily-${dateKey}`));
 }

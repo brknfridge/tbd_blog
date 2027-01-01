@@ -43,6 +43,13 @@ Retired pools stay in the database so old results and streak history still rende
 | 6 | `products-2026-12d.ts` | 100 products, same split, all active (verified 23 Dec 2026) | Endless only (23 Dec 2026) |
 | 7 | `FAMILIAR_PRODUCT_IDS` in `src/config.ts` | 100 recognisable products from existing verified records; same split | 24 Dec 2026 |
 | 8 | `YEAR_END_PRODUCT_IDS` in `src/config.ts` | 100 different recognisable products from existing verified records; no overlap with pool 7 or historical daily challenges through 28 Dec | 29 Dec 2026 |
+| 9 | `JANUARY_PRODUCT_IDS` in `src/config.ts` | 150 recognisable products from existing verified records (38/38/37/37); no overlap with pools 7-8 or historical daily challenges through 1 Jan 2027 | 2 Jan 2027 |
+
+Pool 9 also switches the daily draw to a no-repeat rotation (`selectRotatingQuiz` in
+`src/lib/quiz.ts`): each category is seeded-shuffled per 30-day cycle and dealt out in
+order, with the wildcard rotating through the categories, so 2-31 Jan 2027 uses every
+pool 9 product exactly once. Earlier pools keep their original seeded draw, so
+historical daily challenges never change. Endless mode draws randomly from pool 9.
 
 Every active record carries `priceINR`, `priceType`, `priceSource` (the page the price was seen
 on) and `verifiedAt`. Unverified records are `active: false` with the reason in `notes`, and the
